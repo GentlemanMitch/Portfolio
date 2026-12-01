@@ -504,8 +504,9 @@ Kijk in "Mijn projecten" of stuur me een bericht via Contact.`,
 /* Iconen uit assets/icons (48 = groot, 16 = klein). Zet een waarde op "" om de getekende versie te gebruiken. */
 const ICONS={docs:"docs",folder:"folder",proj:"proj",txt:"txt",note:"note",cv:"cv",bin:"binfull",pc:"pc",display:"display",
  globe:"globe",search:"search",info:"info",key:"key",pow:"power",users:"users",help:"help",home:"home",star:"star",ie:"ie"};
-/* Achtergronden in assets/wallpapers. De eerste is de standaard. (Eigen achtergrond: "mitch", staat klaar maar nog niet in de lijst.) */
-const WALLPAPERS=["bliss","autumn","azul","crystal","follow","friend","home","moon_flower","peace","power","purple_flower","radiance","red_moon_desert","ripple","stonehenge","tulips","vortec_space","wind","ascent"];
+/* Achtergronden in assets/wallpapers. De eerste is de standaard. Standaard .jpg; andere bestandstypes in WALL_EXT. */
+const WALL_EXT={mitch:"png"};
+const WALLPAPERS=["mitch","bliss","autumn","azul","crystal","follow","friend","home","moon_flower","peace","power","purple_flower","radiance","red_moon_desert","ripple","stonehenge","tulips","vortec_space","wind","ascent"];
 /* Projecten per jaar. img = pad naar een screenshot, link = live website (beide mogen leeg). */
 /* Bedrijven = mappen in "Mijn projecten" (nieuwste eerst). Projecten = apps in die mappen (veld company). */
 const COMPANIES=[
@@ -641,7 +642,7 @@ const nice=k=>k.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
 const WALLS=[...WALLPAPERS.map(k=>[k,nice(k)]),["effen","(Geen)"]];
 if(ME.wallpaper)WALLS.unshift(["eigen","Eigen afbeelding"]);
 let WALL=store.get("wall",ME.wallpaper?"eigen":WALLPAPERS[0]);if(!WALLS.some(w=>w[0]===WALL))WALL=WALLS[0][0];
-const wallSrc=k=>k==="eigen"?ME.wallpaper:k==="effen"?"":`assets/wallpapers/${k}.jpg`;
+const wallSrc=k=>k==="eigen"?ME.wallpaper:k==="effen"?"":`assets/wallpapers/${k}.${WALL_EXT[k]||"jpg"}`;
 function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
 function paint(c,kind){
  const x=c.getContext("2d"),W=c.width,H=c.height,r=rng(11);x.filter="none";
