@@ -641,7 +641,7 @@ const SND={start:()=>snd("startup"),logon:()=>snd("logon"),bye:()=>snd("shutdown
 const nice=k=>k.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
 const WALLS=[...WALLPAPERS.map(k=>[k,nice(k)]),["effen","(Geen)"]];
 if(ME.wallpaper)WALLS.unshift(["eigen","Eigen afbeelding"]);
-let WALL=store.get("wall",ME.wallpaper?"eigen":WALLPAPERS[0]);if(!WALLS.some(w=>w[0]===WALL))WALL=WALLS[0][0];
+let WALL=store.get("wall2",ME.wallpaper?"eigen":WALLPAPERS[0]);if(!WALLS.some(w=>w[0]===WALL))WALL=WALLS[0][0];
 const wallSrc=k=>k==="eigen"?ME.wallpaper:k==="effen"?"":`assets/wallpapers/${k}.${WALL_EXT[k]||"jpg"}`;
 function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
 function paint(c,kind){
@@ -1052,8 +1052,8 @@ function display(){openWin("display",{title:"Eigenschappen voor Beeldscherm",ico
  <div class="tabp"><div class="mon"><img alt="Voorbeeld"></div><div style="width:100%">Achtergrond:<div class="lst" role="listbox">${WALLS.map(([k,l])=>`<button role="option" data-w="${k}">${i16(IC.display())}${esc(l)}</button>`).join("")}</div></div></div>
  <div class="btnrow"><button class="xpbtn" data-b="ok">OK</button><button class="xpbtn" data-b="x">Annuleren</button><button class="xpbtn" data-b="ap">Toepassen</button></div></div>`;
  const pv=o.body.querySelector(".mon img"),sel=()=>{o.body.querySelectorAll("[data-w]").forEach(b=>{b.classList.toggle("on",b.dataset.w===pick);b.setAttribute("aria-selected",b.dataset.w===pick)});const src=wallSrc(pick);pv.src=src?src.replace("/wallpapers/","/wallpapers/thumbs/"):"data:,";if(pick==="eigen")pv.src=src;o.body.querySelector(".on")?.scrollIntoView({block:"nearest"})};
- o.body.querySelector(".lst").onclick=e=>{const b=e.target.closest("[data-w]");if(b){pick=b.dataset.w;sel()}};o.body.querySelector(".lst").ondblclick=e=>{if(e.target.closest("[data-w]")){WALL=pick;store.set("wall",WALL);drawWall();o.close()}};
- o.body.querySelector(".btnrow").onclick=e=>{const b=e.target.closest("[data-b]")?.dataset.b;if(!b)return;if(b!=="x"){WALL=pick;store.set("wall",WALL);drawWall()}if(b!=="ap")o.close()};
+ o.body.querySelector(".lst").onclick=e=>{const b=e.target.closest("[data-w]");if(b){pick=b.dataset.w;sel()}};o.body.querySelector(".lst").ondblclick=e=>{if(e.target.closest("[data-w]")){WALL=pick;store.set("wall2",WALL);drawWall();o.close()}};
+ o.body.querySelector(".btnrow").onclick=e=>{const b=e.target.closest("[data-b]")?.dataset.b;if(!b)return;if(b!=="x"){WALL=pick;store.set("wall2",WALL);drawWall()}if(b!=="ap")o.close()};
  sel();
 }})}
 
