@@ -720,9 +720,20 @@ function focusWin(id){
  const w=W.get(id);if(w)w.el.style.zIndex=++Z;
 }
 function topWin(){let best=null;W.forEach(w=>{if(!w.el.classList.contains("min")&&(!best||+w.el.style.zIndex>+best.el.style.zIndex))best=w});return best}
+/* Terugknop van de browser / swipen: sluit het bovenste venster of gaat in de verkenner een map terug. */
+const NAV={quiet:true,push(){if(!this.quiet)try{history.pushState({xp:1},"")}catch(e){}}};
+addEventListener("popstate",()=>{
+ if(sm.classList.contains("open")){closeStart();return}
+ const t=topWin();
+ if(t&&t.id==="explorer"&&t.st&&t.st.back.length){t.body.querySelector('[data-nav="back"]').click();return}
+ let n=null;W.forEach(w=>{if(w.nav&&!w.el.classList.contains("min")&&(!n||+w.el.style.zIndex>+n.el.style.zIndex))n=w});
+ if(n){n.close();return}
+ if(history.state&&history.state.xp)history.back();
+});
 function openWin(id,{title,icon,w=560,h=400,render,cls="",fixed=false,max=false}){
  closeStart();hideMenu();
  if(W.has(id)){const o=W.get(id);o.el.classList.remove("min");if(render)render(o);focusWin(id);return o}
+ const nav=!NAV.quiet;NAV.push();
  const el=document.createElement("div");el.className=`win ${cls} ${fixed?"fixed":""} ${h==="auto"?"auto":""}`;el.setAttribute("role","dialog");el.setAttribute("aria-label",title);
  el.innerHTML=`<div class="tb"><span class="ti">${icon}</span><b></b><div class="tbb"><button class="bmin" aria-label="Minimaliseren" title="Minimaliseren"></button><button class="bmax" aria-label="Maximaliseren" title="Maximaliseren"></button><button class="bx" aria-label="Sluiten" title="Sluiten"></button></div></div><div class="body"></div><div class="rs"></div>`;
  const task=document.createElement("button");task.className="task";task.innerHTML=`${icon}<span></span>`;$("#tasks").appendChild(task);
@@ -730,7 +741,7 @@ function openWin(id,{title,icon,w=560,h=400,render,cls="",fixed=false,max=false}
   setTitle(t){el.querySelector(".tb b").textContent=t;task.querySelector("span").textContent=t;task.title=t;el.setAttribute("aria-label",t)},
   setIcon(i){el.querySelector(".ti").innerHTML=i;task.querySelector("svg").outerHTML=i},
   close(){el.remove();task.remove();W.delete(id);const t=topWin();if(t)focusWin(t.id)}};
- o.setTitle(title);W.set(id,o);if(max)el.classList.add("max");
+ o.nav=nav;o.setTitle(title);W.set(id,o);if(max)el.classList.add("max");
  if(render)render(o);
  $("#desk").appendChild(el);
  const D=$("#desk").getBoundingClientRect(),off=(cascade++%7)*24;
@@ -840,7 +851,7 @@ function buildExp(o){
  });
 }
 function setView(o,v){o.st.view=v;store.set("view",v);renderExp(o)}
-function go(o,p){const s=o.st;if(s.path&&pkey(s.path)===pkey(p)&&!s.q)return renderExp(o);if(s.path)s.back.push(s.path);s.fwd=[];s.path=p;s.q="";const si=o.body.querySelector(".srch input");if(si)si.value="";renderExp(o)}
+function go(o,p){const s=o.st;if(s.path&&pkey(s.path)===pkey(p)&&!s.q)return renderExp(o);if(s.path){s.back.push(s.path);NAV.push()}s.fwd=[];s.path=p;s.q="";const si=o.body.querySelector(".srch input");if(si)si.value="";renderExp(o)}
 function openItem(o,it){if(it.go)go(o,it.go);else it.app()}
 function openSel(o){if(o.sel)openItem(o,o.sel)}
 function props(it){openWin("props",{title:`Eigenschappen van ${it.name}`,icon:it.icon,w:320,h:"auto",fixed:true,render:w=>{
@@ -1317,7 +1328,7 @@ let bootT;
 function boot(){show("#boot");document.body.classList.add("busy");clearTimeout(bootT);bootT=setTimeout(login,2700)}
 function login(){clearTimeout(bootT);document.body.classList.remove("busy");$(".clip")?.remove();show("#login");$("#lguser").focus()}
 $("#boot").onclick=login;
-$("#lguser").onclick=()=>{show("#welcome");document.body.classList.add("busy");SND.start();setTimeout(()=>{show(null);document.body.classList.remove("busy");drawWall();layout();if(RECENT_OPEN_AT_START)explorer([]);if(STICKY_OPEN_AT_START&&innerWidth>700)stickyNotes();setTimeout(clippy,14000);setTimeout(()=>balloon("Welkom op mijn portfolio!","Dubbelklik op Mijn projecten om rond te kijken. Klik op het schermpje hieronder voor volledig scherm."),1200)},1100)};
+$("#lguser").onclick=()=>{show("#welcome");document.body.classList.add("busy");SND.start();setTimeout(()=>{show(null);document.body.classList.remove("busy");drawWall();layout();if(RECENT_OPEN_AT_START)explorer([]);if(STICKY_OPEN_AT_START&&innerWidth>700)stickyNotes();NAV.quiet=false;setTimeout(clippy,14000);setTimeout(()=>balloon("Welkom op mijn portfolio!","Dubbelklik op Mijn projecten om rond te kijken. Klik op het schermpje hieronder voor volledig scherm."),1200)},1100)};
 $("#lgoff").onclick=()=>{SND.bye();show("#saving");setTimeout(()=>show("#off"),1400)};
 $("#off").onclick=boot;
 $("#standby").onclick=()=>{show(null);document.body.classList.remove("dim")};
