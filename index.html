@@ -141,13 +141,13 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 /* ---- procesverhaal (story) ---- */
 .view.storyv{background:var(--bg,#fff);color:var(--fg,#111)}
 .story{--acc:#0a5bd3;font-size:15px;line-height:1.65;color:var(--fg,#111);font-family:var(--font,Tahoma,sans-serif);padding-bottom:40px}
-.st-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;max-width:1040px;margin:0 auto;padding:36px 32px 28px}
-.st-hero .in{min-width:0}
-.st-hero .hfig{justify-self:end}
-.st-hero .hfig img{display:block;max-width:min(46vw,560px);max-height:min(68vh,620px);width:auto;height:auto;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.35);cursor:zoom-in}
-.st-kick{display:inline-block;font:bold 11px/1 Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--acc);color:#fff;padding:6px 9px;border-radius:2px;margin-bottom:14px}
-.st-hero h1{margin:0;font:bold clamp(34px,5.2vw,64px)/1.02 var(--hfont,"Trebuchet MS",Tahoma,sans-serif);color:var(--fg,#111)}
-.st-hero .sub{margin:12px 0 0;font-size:17px;color:var(--muted,#666);max-width:36ch}
+.st-hero{position:relative;min-height:min(66vh,620px);display:grid;align-items:end;overflow:hidden;background:var(--herobg,#111)}
+.st-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hpos,center)}
+.st-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78))}
+.st-hero .in{position:relative;z-index:1;padding:28px max(32px,calc(50% - 520px)) 32px;color:#fff}
+.st-kick{display:inline-block;font:bold 11px/1 Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--acc);color:#fff;padding:6px 9px;border-radius:2px;margin-bottom:12px}
+.st-hero h1{margin:0;font:bold clamp(34px,5.2vw,64px)/1.02 var(--hfont,"Trebuchet MS",Tahoma,sans-serif);text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.st-hero .sub{margin:10px 0 0;font-size:17px;opacity:.9}
 .st-body{max-width:1040px;margin:0 auto;padding:0 32px}
 .st-meta{display:flex;flex-wrap:wrap;gap:8px 22px;padding:16px 0;border-bottom:1px solid var(--line,#ddd);font-size:12.5px;color:var(--muted,#666)}
 .st-meta b{display:block;color:var(--fg,#111);font-size:13px}
@@ -176,7 +176,7 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .story .vids{margin-top:8px}.story .vid figcaption{color:var(--muted,#777)}
 .st-light{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.9);display:grid;place-items:center;cursor:zoom-out;padding:20px}
 .st-light img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-@media (max-width:760px){.st-hero{grid-template-columns:1fr}.st-hero .hfig{justify-self:start}.st-hero .hfig img{max-width:100%}.st-row{grid-template-columns:1fr}.st-row.left .st-txt{order:0}.st-body{padding:0 16px}.st-step{padding-left:52px}.st-steps:before{left:17px}.st-num{width:36px;height:36px}.st-win{margin-left:0}}
+@media (max-width:760px){.st-row{grid-template-columns:1fr}.st-row.left .st-txt{order:0}.st-body{padding:0 16px}.st-step{padding-left:52px}.st-steps:before{left:17px}.st-num{width:36px;height:36px}.st-win{margin-left:0}}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:6px 0 10px}
 .vid{margin:0}
 .vbox{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #919b9c}
@@ -971,7 +971,7 @@ function storyPage(fi,i){
   const body=s.layout==="wide"||!s.images||!s.images.length?`<div class="st-wide">${txt}${figs(s.images,s.fit||"")}</div>`:`<div class="st-row ${s.layout==="left"?"left":""}">${txt}${figs(s.images,s.fit||"")}</div>`;
   return`<section class="st-step"><span class="st-num">${n}</span>${body}</section>${s.win?`<div class="st-win"><span class="cup">🏆</span><div><h3>${esc(s.win.title)}</h3><p>${esc(s.win.text)}</p></div></div>`:""}`};
  return`<article class="story" style='${vars}'>
- <header class="st-hero"><div class="in"><span class="st-kick">${esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.tagline?`<p class="sub">${esc(p.tagline)}</p>`:""}</div><div class="hfig"><img src="${esc(p.hero||p.img)}" alt="${esc(p.title)}" data-zoom></div></header>
+ <header class="st-hero"><img src="${esc(p.hero||p.img)}" alt="${esc(p.title)}"><div class="in"><span class="st-kick">${esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.tagline?`<p class="sub">${esc(p.tagline)}</p>`:""}</div></header>
  <div class="st-body">
   <div class="st-meta"><div>Rol<b>${esc(p.role)}</b></div><div>Voor<b>${esc(p.client)}</b></div>${/\d/.test(when(p))?`<div>Periode<b>${esc(when(p))}</b></div>`:""}<div>Technieken<b>${esc(p.tags.join(" · "))}</b></div></div>
   <p class="st-lead">${esc(p.summary)}</p>
