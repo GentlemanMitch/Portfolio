@@ -134,6 +134,15 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 
 /* project page */
 .page{padding:12px 22px 26px;font-size:13px;line-height:1.55;max-width:820px}
+.win.max.appwin .page{max-width:1080px;margin:0 auto;padding:22px 32px 40px;font-size:14.5px}
+.win.max.appwin .page h1{font-size:30px}
+.win.max.appwin .page p{max-width:72ch}
+.win.max.appwin .gmain .shot{max-height:68vh}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:6px 0 10px}
+.vid{margin:0}
+.vbox{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #919b9c}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid figcaption{font-size:12px;color:#555;margin-top:4px}
 .page h1{margin:4px 0 2px;font:bold 22px/1.2 "Trebuchet MS",Tahoma,sans-serif}
 .page h1 span{font-weight:normal;color:#666}
 .when{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-weight:bold;font-size:13px}
@@ -512,11 +521,11 @@ const WALLPAPERS=["mitch","bliss","autumn","azul","crystal","follow","friend","h
 const COMPANIES=[
  {id:"artitec",name:"Artitec Maquettebouw",role:"Productontwikkeling & projectmanagement",period:"2025 – heden",place:"",logo:"",color:["#8a7a5c","#3f3627"],
   about:["Projectmanagement en productontwikkeling van schaalmodellen.","3D-modelleren en 3D-scannen van figuren, en miniaturen schilderen.","Contact met de productie in Vietnam en trends in de markt volgen."]},
- {id:"cmn",name:"Creative Media Network",role:"Graphic Designer / DTP",period:"2024 – 2025",place:"Haarlem",logo:"",color:["#1fa2c8","#0d4f73"],
+ {id:"cmn",name:"Creative Media Network",role:"Graphic Designer / DTP",period:"2024 – 2025",place:"Haarlem",logo:"assets/logos/cmn.png",color:["#1fa2c8","#0d4f73"],
   about:["Drukwerk (posters, banners), digitaal design en animaties in After Effects.","Klanten o.a. KFC, Kruidvat, Hoogvliet, Zuivelhoeve, Superkeukens en HelloChair."]},
- {id:"pu",name:"Power Unlimited",role:"Video Producer (leerwerktraject)",period:"2023",place:"Haarlem",logo:"",color:["#ff3b30","#7a0d08"],
+ {id:"pu",name:"Power Unlimited",role:"Video Producer (leerwerktraject)",period:"2023",place:"Haarlem",logo:"assets/logos/pu.png",color:["#ff3b30","#7a0d08"],
   about:["Video’s maken en monteren, podcasts bewerken en livestreamregie."]},
- {id:"mcd",name:"MitchComisDesign",role:"Allround Designer – eigen onderneming",period:"2021 – heden",place:"Haarlem",logo:"",color:["#8a5cf6","#3b1f8a"],
+ {id:"mcd",name:"MitchComisDesign",role:"Allround Designer – eigen onderneming",period:"2021 – heden",place:"Haarlem",logo:"assets/logos/mitchcomis.png",color:["#8a5cf6","#3b1f8a"],
   about:["Logo’s, huisstijlen, content, 3D en video voor ca. vijf klanten, o.a. Power Unlimited."]},
  {id:"hbo",name:"Hbo-praktijkprojecten",role:"Conceptontwikkelaar",period:"2021 – 2022",place:"Hilversum / Amsterdam",logo:"",color:["#ff7a00","#a02c00"],
   about:["BNNVARA / 3FM: met een studententeam een concept bedacht en gepresenteerd.","WeTicket: nieuwe huisstijl en een contentstrategie ontwikkeld."]}
@@ -533,15 +542,15 @@ const RECENT_OPEN_AT_START=true;
 const RECENT=["Sphere Management","Made By Sandy","Vortex Agency","Bij Q","ElektRick Texel","In-traps"];
 const RECENT_COUNT=RECENT.length||6;
 /* Projecten (apps). logo = app-icoon, img = grote afbeelding in de app (beide mogen leeg). */
-const U="https://mitchcomis.com/wp-content/uploads/",L="https://mitchcomis.com/logo-design/";
+/* (oude site mitchcomis.com wordt niet meer gebruikt) */
 const PROJECTS=[
  {company:"artitec",title:"Schaalmodellen & 3D-scans",year:2025,period:"2025 – heden",type:"Productontwikkeling",summary:"Projectmanagement en productontwikkeling van schaalmodellen.",body:"Ik modelleer en scan figuren in 3D, schilder miniaturen en heb contact met de productie in Vietnam.",tags:["3D-scannen","3D-modelleren","Miniaturen"],role:"Productontwikkeling & projectmanagement",client:"Artitec Maquettebouw B.V.",link:"",logo:"",img:"",color:["#8a7a5c","#3f3627"]},
- {company:"cmn",title:"KFC",year:2025,period:"2024 – 2025",type:"Logodesign",summary:"Logo-ontwerp voor KFC.",body:"",tags:["Logo"],role:"Graphic Designer",client:"KFC",link:L+"kfc/",logo:U+"2025/11/kfc-logo.net_.png",img:U+"2025/11/kfc-logo.net_.png",color:["#e4002b","#8a0019"]},
- {company:"cmn",title:"Zuivelhoeve",year:2025,period:"2024 – 2025",type:"Logodesign",summary:"Logo-ontwerp voor Zuivelhoeve.",body:"",tags:["Logo"],role:"Graphic Designer",client:"Zuivelhoeve",link:L+"post1-duplicated/",logo:U+"2025/12/zuivelhoeven.png",img:U+"2025/12/zuivelhoeven.png",color:["#5aa84a","#24642a"]},
- {company:"cmn",title:"Super keukens",year:2025,period:"2024 – 2025",type:"Logodesign",summary:"Logo-ontwerp voor Super keukens.",body:"",tags:["Logo"],role:"Graphic Designer",client:"Superkeukens",link:L+"post1-duplicated-duplicated/",logo:U+"2025/12/Superkeukens.png",img:U+"2025/12/Superkeukens.png",color:["#2f7de1","#173f8a"]},
- {company:"cmn",title:"Hello chair",year:2025,period:"2024 – 2025",type:"Logodesign",summary:"Logo-ontwerp voor Hello chair.",body:"",tags:["Logo"],role:"Graphic Designer",client:"HelloChair",link:L+"post1-duplicated-duplicated-duplicated/",logo:U+"2025/12/HC_logo.png",img:U+"2025/12/HC_logo.png",color:["#f2b134","#a5641a"]},
+ {company:"cmn",title:"KFC",year:2025,period:"2024 – 2025",type:"Logodesign",summary:"Logo-ontwerp voor KFC.",body:"",tags:["Logo"],role:"Graphic Designer",client:"KFC",link:"",logo:"assets/logos/kfc.png",img:"assets/logos/kfc.png",color:["#e4002b","#8a0019"]},
+ {company:"cmn",title:"Zuivelhoeve",year:2025,period:"2024 – 2025",type:"Campagne · Hollandse Prijsjes",summary:"Campagne ‘Hollandse Prijsjes’ voor Zuivelhoeve: aantrekkelijke aanbiedingen zichtbaar maken en impulsaankopen in de winkel stimuleren.",paras:["Voor Zuivelhoeve werkte ik mee aan de ontwikkeling van de campagne ‘Hollandse Prijsjes’, met als doel aantrekkelijke aanbiedingen zichtbaar te maken en impulsaankopen in de winkel te stimuleren. Ik droeg bij aan de uitwerking van het POS-materiaal, stoepborden en diverse andere communicatiemiddelen, zodat de campagne optimaal tot zijn recht kwam op de winkelvloer.","Door een sterke creatieve insteek hielp ik mee aan een campagne die niet alleen de aandacht van de consument trekt, maar ook de merkbeleving en herkenbaarheid van Zuivelhoeve versterkt."],tags:["Campagne","POS-materiaal","Drukwerk"],role:"Graphic Designer bij CMN",client:"Zuivelhoeve",link:"",logo:"assets/logos/zuivelhoeve.png",img:"assets/projects/zuivelhoeve/1.jpg",images:["assets/projects/zuivelhoeve/1.jpg","assets/projects/zuivelhoeve/2.jpg","assets/projects/zuivelhoeve/3.jpg"],color:["#5aa84a","#24642a"]},
+ {company:"cmn",title:"Superkeukens",year:2025,period:"2024 – 2025",type:"Campagne · tv-commercial",summary:"TV-, radio- en onlinecampagnes voor Superkeukens, met een top 3-positie in naamsbekendheid als resultaat.",paras:["Met 40 showrooms door heel Nederland is Superkeukens altijd dichtbij. Superkeukens combineert stijl, functionaliteit en kwaliteit, zodat iedere ruimte precies wordt zoals jij het voor ogen hebt.","Voor Superkeukens werden creatieve TV-, radio- en onlinecampagnes ontwikkeld. En niet geheel zonder resultaat: een top 3-positie in naamsbekendheid laat zien dat consumenten het merk vertrouwen én herkennen.","Tag-on commercial: voor Superkeukens heb ik de tv-commercial geëdit en geanimeerd. Ik was verantwoordelijk voor de montage en motion graphics, waarbij ik zorgde voor een vloeiende timing, duidelijke boodschap en een visueel sterke afwerking die aansluit bij de merkidentiteit. Door beeld, animatie en ritme goed op elkaar af te stemmen draagt de commercial bij aan een professionele en herkenbare uitstraling op televisie."],videos:[{vimeo:"885564416",title:"Tv-commercial (20 sec.)"},{vimeo:"1123860607",title:"Tag-on oktober woonmaand (5 sec.)"}],tags:["Montage","Motion graphics","After Effects"],role:"Montage en motion graphics bij CMN",client:"Superkeukens",link:"",logo:"assets/logos/superkeukens.png",img:"assets/projects/superkeukens/1.jpg",images:["assets/projects/superkeukens/1.jpg","assets/projects/superkeukens/2.jpg","assets/projects/superkeukens/3.jpg"],color:["#2f7de1","#173f8a"]},
+ {company:"cmn",title:"Hello chair",year:2025,period:"2024 – 2025",type:"Campagne",summary:"Campagne voor Hello chair.",paras:["Deze campagne valt nog onder embargo. Zodra hij gepubliceerd is, laat ik hier meer zien."],tags:["Campagne"],role:"Graphic Designer bij CMN",client:"Hello chair",link:"",logo:"assets/logos/hellochair.png",img:"assets/projects/hello-chair/1.jpg",color:["#f2b134","#a5641a"]},
  {company:"cmn",title:"Drukwerk & animatie",year:2025,period:"2024 – 2025",type:"Drukwerk, design & animatie",summary:"Drukwerk (posters, banners), digitaal design en animaties in After Effects.",body:"Voor klanten als KFC, Kruidvat, Hoogvliet, Zuivelhoeve, Superkeukens en HelloChair.",tags:["DTP","After Effects","Drukwerk"],role:"Graphic Designer / DTP",client:"Creative Media Network (CMN)",link:"",logo:"",img:"",color:["#1fa2c8","#0d4f73"]},
- {company:"pu",title:"PU NK Gamen",year:2025,type:"Logodesign",summary:"Logo-ontwerp voor PU NK Gamen.",body:"",tags:["Logo"],role:"Logodesign",client:"Power Unlimited",link:L+"post1-duplicated-duplicated-duplicated-duplicated/",logo:"",img:U+"2025/12/Pu-cover-image.png",color:["#8a5cf6","#3b1f8a"]},
+ {company:"pu",title:"NK Allround Gaming",year:2025,type:"Eventproductie & livestream",summary:"Volledige productie van het NK Allround Gaming van Power Unlimited, met focus op de livestream en eventregistratie.",paras:["Bij het NK Allround Gaming, georganiseerd door Power Unlimited, heb ik meegewerkt aan de volledige productie van het evenement, met een focus op de livestream en eventregistratie. Tijdens het evenement was ik verantwoordelijk voor de regie (director) en het camerawerk, zodat de wedstrijden en de sfeer professioneel en dynamisch in beeld werden gebracht.","Daarnaast hielp ik mee in de voorbereidingsfase, waaronder het opzetten en testen van de apparatuur en de technische workflow. Na afloop ondersteunde ik de nazorg, zoals het afronden van de productie en het verwerken van content. Zo verliep het NK Allround Gaming zowel online als op locatie soepel en professioneel."],tags:["Livestream","Regie","Camera"],role:"Regie (director) en camerawerk",client:"Power Unlimited",link:"",logo:"assets/logos/pu.png",img:"assets/projects/pu-nk-gamen/1.jpg",images:["assets/projects/pu-nk-gamen/1.jpg","assets/projects/pu-nk-gamen/2.jpg","assets/projects/pu-nk-gamen/3.jpg"],color:["#f5a623","#1d2a8a"]},
  {company:"pu",title:"Video & livestream",year:2023,type:"Video, podcast & livestream",summary:"Video’s maken en monteren, podcasts bewerken en livestreamregie.",body:"Een leerwerktraject als Video Producer.",tags:["Video","Podcast","Livestream"],role:"Video Producer",client:"Power Unlimited (ID Tech), Haarlem",link:"",logo:"",img:"",color:["#ff3b30","#7a0d08"]},
  {"company": "mcd", "title": "Sphere Management", "year": 2025, "type": "Logodesign", "summary": "Logo voor Sphere Management: all around the globe.", "body": "", "tags": ["Logo"], "role": "Ontwerp", "client": "Sphere Management", "link": "https://www.instagram.com/affectdesign/p/DKonmCVMBRs/", "linkLabel": "Bekijk op Instagram", "logo": "", "icon": "assets/projects/sphere/icon.png", "img": "assets/projects/sphere/1.jpg", "images": ["assets/projects/sphere/1.jpg", "assets/projects/sphere/2.jpg"], "color": ["#9b4fd1", "#4a1f78"]},
  {"company": "mcd", "title": "Made By Sandy", "year": 2025, "type": "Logodesign", "summary": "Logo voor Made By Sandy (MBS), steigerhouten meubels.", "body": "", "tags": ["Logo", "Visitekaartje"], "role": "Ontwerp", "client": "Made By Sandy", "link": "https://www.instagram.com/affectdesign/p/DKonETkMrl0/", "linkLabel": "Bekijk op Instagram", "logo": "", "icon": "assets/projects/made-by-sandy/icon.png", "img": "assets/projects/made-by-sandy/1.jpg", "images": ["assets/projects/made-by-sandy/1.jpg", "assets/projects/made-by-sandy/2.jpg"], "color": ["#b9a89a", "#5e5249"]},
@@ -555,7 +564,7 @@ const PROJECTS=[
  {"company": "mcd", "title": "Smashit", "year": 2022, "type": "Logodesign", "summary": "Logo voor Smashit, mijn eigen rageroom-concept.", "body": "", "tags": ["Logo", "Concept"], "role": "Ontwerp", "client": "Smashit", "link": "https://www.instagram.com/affectdesign/p/CfTx0xcjCb9/", "linkLabel": "Bekijk op Instagram", "logo": "", "icon": "assets/projects/smashit/icon.png", "img": "assets/projects/smashit/1.jpg", "images": ["assets/projects/smashit/1.jpg", "assets/projects/smashit/2.jpg"], "color": ["#ff3d9a", "#1a1a2e"]},
  {"company": "mcd", "title": "Sneakers Related", "year": 2022, "type": "Logo-redesign", "summary": "Nieuw logo voor Sneakers Related, de webshop voor de nieuwste, meest exclusieve en ongedragen sneakers.", "body": "", "tags": ["Logo", "Redesign"], "role": "Ontwerp", "client": "Sneakers Related", "link": "https://www.instagram.com/affectdesign/p/CfTxSCbD9-7/", "linkLabel": "Bekijk op Instagram", "logo": "", "icon": "assets/projects/sneakers-related/icon.png", "img": "assets/projects/sneakers-related/1.jpg", "images": ["assets/projects/sneakers-related/1.jpg", "assets/projects/sneakers-related/2.jpg"], "color": ["#d21f2a", "#2b2b2b"]},
  {"company": "mcd", "title": "WeTicket", "year": 2022, "type": "Brandconcept & huisstijl", "summary": "Brandconcept voor WeTicket, een tickettool voor andere bedrijven.", "body": "Een merk dat professionaliteit, zelfvertrouwen en plezier uitstraalt.", "tags": ["Branding", "Huisstijl"], "role": "Ontwerp", "client": "WeTicket", "link": "https://www.instagram.com/affectdesign/p/CfTwF0cj-ZX/", "linkLabel": "Bekijk op Instagram", "logo": "", "icon": "assets/projects/weticket/icon.png", "img": "assets/projects/weticket/1.jpg", "images": ["assets/projects/weticket/1.jpg", "assets/projects/weticket/2.jpg", "assets/projects/weticket/3.jpg", "assets/projects/weticket/4.jpg"], "color": ["#ffb21f", "#2f5bd8"]},
- {company:"mcd",title:"Praxis",year:2025,type:"Logodesign",summary:"Logo-ontwerp voor Praxis.",body:"",tags:["Logo"],role:"Logodesign",client:"Praxis",link:L+"praxis/",logo:U+"2025/11/praxis_logo_vierkant.png",img:U+"2025/11/praxis_logo_vierkant.png",color:["#f28c00","#b34700"]},
+ {company:"mcd",title:"Praxis",year:2025,type:"Logodesign",summary:"Logo-ontwerp voor Praxis.",body:"",tags:["Logo"],role:"Logodesign",client:"Praxis",link:"",logo:"assets/logos/praxis.png",img:"assets/logos/praxis.png",color:["#f28c00","#b34700"]},
  {company:"mcd",title:"Lynk & Co Car Gadget",year:2024,type:"3D-ontwerp · prijswinnaar",summary:"Met een eigen 3D-ontwerp won ik de Time Traveler’s Choice in de Lynk & Co Car Gadget Challenge op Thingiverse.",body:"",tags:["3D-ontwerp","Thingiverse"],role:"Ontwerp",client:"Lynk & Co Car Gadget Challenge",link:"",logo:"",img:"",color:["#3a3a3a","#0b0b0b"]},
  {company:"hbo",title:"BNNVARA / 3FM",year:2022,period:"2021 – 2022",type:"Conceptontwikkeling",summary:"Met een studententeam een concept bedacht en gepresenteerd voor BNNVARA / 3FM.",body:"Een hbo-praktijkproject tijdens mijn bachelor Creative Business.",tags:["Concept","Presentatie"],role:"Conceptontwikkelaar",client:"BNNVARA / 3FM",link:"",logo:"",img:"",color:["#ff7a00","#a02c00"]}
 ];
@@ -703,7 +712,7 @@ function focusWin(id){
  const w=W.get(id);if(w)w.el.style.zIndex=++Z;
 }
 function topWin(){let best=null;W.forEach(w=>{if(!w.el.classList.contains("min")&&(!best||+w.el.style.zIndex>+best.el.style.zIndex))best=w});return best}
-function openWin(id,{title,icon,w=560,h=400,render,cls="",fixed=false}){
+function openWin(id,{title,icon,w=560,h=400,render,cls="",fixed=false,max=false}){
  closeStart();hideMenu();
  if(W.has(id)){const o=W.get(id);o.el.classList.remove("min");if(render)render(o);focusWin(id);return o}
  const el=document.createElement("div");el.className=`win ${cls} ${fixed?"fixed":""} ${h==="auto"?"auto":""}`;el.setAttribute("role","dialog");el.setAttribute("aria-label",title);
@@ -713,7 +722,7 @@ function openWin(id,{title,icon,w=560,h=400,render,cls="",fixed=false}){
   setTitle(t){el.querySelector(".tb b").textContent=t;task.querySelector("span").textContent=t;task.title=t;el.setAttribute("aria-label",t)},
   setIcon(i){el.querySelector(".ti").innerHTML=i;task.querySelector("svg").outerHTML=i},
   close(){el.remove();task.remove();W.delete(id);const t=topWin();if(t)focusWin(t.id)}};
- o.setTitle(title);W.set(id,o);
+ o.setTitle(title);W.set(id,o);if(max)el.classList.add("max");
  if(render)render(o);
  $("#desk").appendChild(el);
  const D=$("#desk").getBoundingClientRect(),off=(cascade++%7)*24;
@@ -896,7 +905,8 @@ function projPage(fi,i){
  <div class="techs">${p.tags.map(t=>`<div class="tech"><i style="--h:${hue(t)}">${esc(t.replace(/[^A-Za-z0-9]/g,"").slice(0,2))}</i><span>${esc(t)}</span></div>`).join("")}</div>
  ${p.images&&p.images.length>1?`<div class="gal"><div class="gmain"><img class="shot" src="${esc(p.images[0])}" alt="Beeld 1 van ${esc(p.title)}"><button class="gnav gp" aria-label="Vorige afbeelding">‹</button><button class="gnav gn" aria-label="Volgende afbeelding">›</button><span class="gcount">1 / ${p.images.length}</span></div><div class="gthumbs">${p.images.map((u,k)=>`<button class="gt ${k?"":"on"}" data-k="${k}" aria-label="Afbeelding ${k+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div></div>`
   :p.img?`<img class="shot" src="${esc(p.img)}" alt="Beeld van ${esc(p.title)}">`:`<div class="shot ph" style="background:linear-gradient(135deg,${p.color[0]},${p.color[1]})">${esc(p.title)}</div>`}
- <h2>Over het project</h2><p>${esc(p.summary)}</p>${p.body?`<p>${esc(p.body)}</p>`:""}
+ ${p.videos&&p.videos.length?`<h2>Video</h2><div class="vids">${p.videos.map(v=>`<figure class="vid"><div class="vbox"><iframe src="https://player.vimeo.com/video/${esc(v.vimeo)}?dnt=1&title=0&byline=0&portrait=0" title="${esc(v.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v.title)}</figcaption></figure>`).join("")}</div>`:""}
+ <h2>Over het project</h2>${p.paras?p.paras.map(t=>`<p>${esc(t)}</p>`).join(""):`<p>${esc(p.summary)}</p>${p.body?`<p>${esc(p.body)}</p>`:""}`}
  <h2>Mijn rol</h2><p>${esc(p.role)}, voor ${esc(p.client)}</p>
  <div class="acts">${p.link?`<a class="xpbtn" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel||"Bekijk project online")}</a>`:""}<button class="xpbtn" data-folder>Map ${esc(F(fi).name)} openen</button></div>
  </article>`;
@@ -904,7 +914,7 @@ function projPage(fi,i){
 function openApp(fi,i){
  const p=F(fi).items[i],id=`app-${fi}-${i}`,fresh=!W.has(id);
  if(fresh){document.body.classList.add("busy");setTimeout(()=>document.body.classList.remove("busy"),450)}
- openWin(id,{title:p.title,icon:IC.app(p),w:700,h:560,render:o=>{
+ openWin(id,{title:p.title,icon:IC.app(p),w:900,h:640,cls:"appwin",max:true,render:o=>{
   if(o.init)return;o.init=1;
   o.body.append(menubar([["Bestand",()=>[["Afsluiten",()=>o.close()]]],["Beeld",()=>[["Map openen",()=>explorer([fi])]]],["Help",()=>[[`Info over ${p.title}`,()=>props({icon:IC.app(p),name:p.title,type:"Toepassing",info:p.summary})]]]]));
   const v=document.createElement("div");v.className="view";v.innerHTML=projPage(fi,i);o.body.append(v);
