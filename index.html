@@ -150,6 +150,8 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .st-hero .sub{margin:10px 0 0;font-size:17px;opacity:.9}
 .st-hero.fit img.bgblur{filter:blur(28px) saturate(1.1);transform:scale(1.15);opacity:.85}
 .st-hero.fit img.fg{inset:auto;right:max(32px,calc(50% - 520px));top:50%;transform:translateY(-50%);width:auto;height:auto;max-width:44%;max-height:84%;object-fit:contain;border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.35);cursor:zoom-in;z-index:1}
+/* heroBg: effen kleur of verloop als banner in plaats van de vage foto */
+.st-hero.solid:after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,40,90,.28))}
 .st-hero.fit .in{max-width:50%;padding-right:0;margin-right:auto}
 .st-hero.noimg{min-height:min(44vh,400px);background:linear-gradient(135deg,var(--c0),var(--c1))}
 .st-hero .hlogo{position:absolute;z-index:1;right:max(32px,calc(50% - 520px));top:50%;transform:translateY(-50%);background:#fff;border-radius:10px;padding:22px 26px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:grid;place-items:center}
@@ -631,7 +633,7 @@ const PROJECTS=[
   tagline:"Van folder tot cardboard cut-out, en van huisstijl tot Team Hoogvliet.",
   summary:"Voor Hoogvliet verzorgde ik bij Creative Media Network zo goed als al het drukwerk. Ik ging mee in de overstap naar de nieuwe huisstijl, werkte aan de introductie van Team Hoogvliet en maakte animaties voor social en voor in de winkel.",
   paras:["Voor Hoogvliet deed ik eigenlijk al het drukwerk: van folders, posters en banners tot cardboard cut-outs voor de winkels."],
-  hero:"assets/projects/hoogvliet/1.jpg",heroFit:true,
+  hero:"assets/projects/hoogvliet/1.jpg",heroFit:true,heroBg:"linear-gradient(135deg,#22bdf3 0%,#00a9e6 55%,#0090cf 100%)",
   story:[
    {title:"Al het drukwerk",text:["Bij Creative Media Network was ik voor Hoogvliet verantwoordelijk voor zo goed als al het drukwerk: folders, posters, banners, cardboard cut-outs en al het andere materiaal voor in de winkels.","Ik ontwierp de uitingen en maakte ze technisch klaar voor de drukker, zodat elke actie er in alle winkels strak en herkenbaar uitzag."]},
    {title:"Mee in de nieuwe huisstijl",text:["Tijdens mijn tijd bij CMN stapte Hoogvliet over op een nieuwe huisstijl, met opvallend roze als nieuwe kleur.","Ik ging mee in die overstap en zette de uitingen om naar de nieuwe stijl, van folder tot winkelmateriaal."]},
@@ -1021,7 +1023,7 @@ function videoHTML(p){return`<div class="vids">${p.videos.map(v=>`<figure class=
 /* Banner: groot over de volle breedte (heroFit:false), of met de foto heel in beeld op een vage achtergrond (heroFit:true, voor logo's en kleine foto's). */
 function heroHTML(p){const u=p.hero||p.img;
  if(!u||(p.logo&&u===p.logo&&!p.hero))return`<header class="st-hero noimg" style="--c0:${p.color[0]};--c1:${p.color[1]}">${p.logo?`<div class="hlogo"><img src="${esc(p.logo)}" alt="Logo ${esc(p.client||p.title)}"></div>`:""}`;
- if(p.heroFit)return`<header class="st-hero fit"><img class="bgblur" src="${esc(u)}" alt=""><img class="fg" src="${esc(u)}" alt="${esc(p.title)}" data-zoom>`;
+ if(p.heroFit)return`<header class="st-hero fit${p.heroBg?" solid":""}"${p.heroBg?` style="--herobg:${esc(p.heroBg)}"`:""}>${p.heroBg?"":`<img class="bgblur" src="${esc(u)}" alt="">`}<img class="fg" src="${esc(u)}" alt="${esc(p.title)}" data-zoom>`;
  return`<header class="st-hero"><img src="${esc(u)}" alt="${esc(p.title)}">`}
 /* Projecten zonder eigen verhaal krijgen automatisch een eenvoudige versie op basis van tekst en beelden. */
 function autoStory(p){const imgs=(p.images&&p.images.length?p.images:p.img?[p.img]:[]);const rest=imgs.slice(1);
