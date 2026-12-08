@@ -30,9 +30,9 @@ svg{display:block}
 #desk{position:fixed;inset:0 0 30px 0;overflow:hidden;background:#3a6ea5 center 60%/cover no-repeat;transition:filter 1.2s}
 #wall{position:absolute;inset:0;width:100%;height:100%}
 #icons{position:absolute;inset:0;z-index:1;touch-action:none}
-.di{position:absolute;width:88px;padding:4px 1px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;text-align:center;touch-action:none}
+.di{position:absolute;width:98px;padding:4px 1px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;text-align:center;touch-action:none}
 .di span{font-size:12px;text-shadow:1px 1px 1px #000,0 0 3px rgba(0,0,0,.8);padding:0 3px;line-height:1.25;overflow-wrap:anywhere}
-.di svg{width:46px;height:46px;filter:drop-shadow(2px 2px 1px rgba(0,0,0,.35))}
+.di svg{width:56px;height:56px;filter:drop-shadow(2px 2px 1px rgba(0,0,0,.35))}
 .di.sel span{background:var(--sel);text-shadow:none}
 .di.sel svg{opacity:.7;filter:drop-shadow(2px 2px 1px rgba(0,0,0,.35)) drop-shadow(0 0 0 #316ac5) sepia(1) hue-rotate(185deg) saturate(4)}
 .di.drag{opacity:.75;z-index:3}
@@ -113,9 +113,9 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .view{flex:1;background:#fff;overflow:auto;user-select:text;-webkit-user-select:text}
 .grp{padding:8px 14px 4px}
 .grp h3{margin:0 0 6px;font:bold 11px Tahoma,sans-serif;padding:4px 0 3px;border-bottom:1px solid;border-image:linear-gradient(90deg,#70bfff,#fff 70%) 1}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:4px 8px;padding:2px 0 8px}
-.fi{display:flex;align-items:center;gap:7px;border:1px solid transparent;background:none;padding:3px;text-align:left}
-.fi svg{width:48px;height:48px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 10px;padding:2px 0 8px}
+.fi{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:none;padding:3px;text-align:left}
+.fi svg{width:64px;height:64px;flex:none}
 .fi span{display:grid;gap:1px}
 .fi b{font-weight:normal;padding:0 2px;overflow-wrap:anywhere}
 .fi small{color:#7f7f7f;padding:0 2px;font-size:11px}
@@ -704,12 +704,14 @@ IC.docs=()=>FOLD("",`<g filter="url(#xs)"><rect x="21" y="22" width="24" height=
 IC.orb=()=>`<svg viewBox="0 0 25 20"><image href="assets/ui/flag-small.png" width="25" height="20"/></svg>`;
 const initialsOf=t=>t.replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase();
 IC.pfolder=p=>FOLD("",p.logo
- ?`<g filter="url(#xs)"><rect x="25" y="25" width="19" height="16" rx="2" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".6"/><image href="${esc(p.logo)}" x="26" y="26" width="17" height="14" preserveAspectRatio="xMidYMid meet"/></g>`
+ ?`<g filter="url(#xs)"><rect x="21.5" y="18.5" width="23" height="23" rx="3" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><image href="${esc(tileOf(p.logo))}" x="22.5" y="19.5" width="21" height="21" preserveAspectRatio="xMidYMid slice"/></g>`
  :`<g filter="url(#xs)"><rect x="25.5" y="25.5" width="18" height="15" rx="2.5" fill="${p.color[0]}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/><text x="34.5" y="36" text-anchor="middle" font-family="Tahoma,sans-serif" font-weight="bold" font-size="8" fill="#fff">${esc(initialsOf(p.name||p.title))}</text></g>`);
+/* Vierkante logo-tegels (assets/logos/tile), zodat elk logo het icoon vult zoals KFC. */
+const tileOf=l=>{const m=/^assets\/logos\/([^/]+)\.png$/.exec(l||"");return m?`assets/logos/tile/${m[1]}.png`:l};
 let appN=0;
 IC.app=p=>{const id="ag"+(appN++);return`<svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.logo?"#ffffff":p.color[0]}"/><stop offset="1" stop-color="${p.logo?"#e3e7ee":p.color[1]}"/></linearGradient><clipPath id="${id}c"><rect x="5" y="4" width="38" height="38" rx="8"/></clipPath></defs>
  <g filter="url(#xs)"><rect x="5" y="4" width="38" height="38" rx="8" fill="url(#${id})" stroke="rgba(0,0,0,.35)" stroke-width=".7"/></g>
- ${p.icon?`<image href="${esc(p.icon)}" x="5" y="4" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}c)"/>`:p.logo?`<image href="${esc(p.logo)}" x="9" y="8" width="30" height="30" preserveAspectRatio="xMidYMid meet" clip-path="url(#${id}c)"/>`
+ ${p.icon||p.logo?`<image href="${esc(p.icon||tileOf(p.logo))}" x="5" y="4" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}c)"/>`
  :`<text x="24" y="29.5" text-anchor="middle" font-family="Trebuchet MS,Tahoma,sans-serif" font-weight="bold" font-size="15" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="1">${esc(initialsOf(p.title))}</text>`}
  <path d="M5.5 12a7.5 7.5 0 0 1 7.5-7.5h22A7.5 7.5 0 0 1 42.5 12v6c-11 4-26 4-37 0z" fill="#fff" opacity=".28" clip-path="url(#${id}c)"/>
  <rect x="5.5" y="4.5" width="37" height="37" rx="7.5" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".7"/></svg>`};
@@ -1325,7 +1327,7 @@ const APPS={
 
 /* ---------------- bureaublad-iconen ---------------- */
 const DESK=[["projects","Mijn projecten",IC.docs],["contact","Contact",IC.mail],["cv","Mijn CV",IC.cv],["about","Over mij.txt",IC.txt],["mines","Mijnenveger",IC.mine],["notepad","Kladblok",IC.note],["bin","Prullenbak",IC.bin]];
-const GX=90,GY=89;let POS=store.get("pos5",{});
+const GX=102,GY=102;let POS=store.get("pos6",{});
 const icons=$("#icons");
 icons.innerHTML=DESK.map(([k,t,i])=>`<button class="di" role="listitem" data-app="${k}">${i()}<span>${t}</span></button>`).join("");
 function layout(){
@@ -1356,12 +1358,12 @@ icons.addEventListener("pointerdown",e=>{
  const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;b.classList.add("drag");b.style.left=ox+dx+"px";b.style.top=oy+dy+"px"};
  const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(!moved)return;
   b.classList.remove("drag");const x=Math.max(0,Math.min(Math.round((b.offsetLeft-14)/GX)*GX+14,icons.clientWidth-GX)),y=Math.max(0,Math.min(Math.round((b.offsetTop-14)/GY)*GY+14,icons.clientHeight-GY));
-  b.style.left=x+"px";b.style.top=y+"px";POS[b.dataset.app]=[x,y];store.set("pos5",POS);b.dataset.dragged=1;setTimeout(()=>delete b.dataset.dragged,0)};
+  b.style.left=x+"px";b.style.top=y+"px";POS[b.dataset.app]=[x,y];store.set("pos6",POS);b.dataset.dragged=1;setTimeout(()=>delete b.dataset.dragged,0)};
  addEventListener("pointermove",mv);addEventListener("pointerup",up);
 });
 icons.addEventListener("contextmenu",e=>{e.preventDefault();const b=e.target.closest(".di");
  if(b){clearSel();b.classList.add("sel");showMenu(e.clientX,e.clientY,[["Openen",()=>APPS[b.dataset.app](),{b:1}],"-",["Naam wijzigen",null,{dis:1}],["Eigenschappen",()=>{const d=DESK.find(x=>x[0]===b.dataset.app);props({icon:d[2](),name:d[1],type:"Snelkoppeling",info:"Staat op het bureaublad"})}]]);return}
- showMenu(e.clientX,e.clientY,[["Pictogrammen schikken",()=>{POS={};store.set("pos5",POS);layout()}],["Vernieuwen",()=>{icons.style.visibility="hidden";setTimeout(()=>icons.style.visibility="",120)}],"-",["Opdrachtprompt hier openen",cmd],"-",["Eigenschappen",display]]);
+ showMenu(e.clientX,e.clientY,[["Pictogrammen schikken",()=>{POS={};store.set("pos6",POS);layout()}],["Vernieuwen",()=>{icons.style.visibility="hidden";setTimeout(()=>icons.style.visibility="",120)}],"-",["Opdrachtprompt hier openen",cmd],"-",["Eigenschappen",display]]);
 });
 
 /* ---------------- startmenu ---------------- */
