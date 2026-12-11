@@ -400,27 +400,27 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .balloon p{margin:0;line-height:1.4}
 
 /* start menu */
-#sm{position:fixed;left:0;bottom:30px;width:min(390px,100vw);z-index:9001;border-radius:7px 7px 0 0;overflow:hidden;box-shadow:3px 0 12px rgba(0,0,0,.5);background:#fff;display:none;border:1px solid #0831d9;border-bottom:0}
+#sm{position:fixed;left:0;bottom:30px;width:min(470px,100vw);z-index:9001;border-radius:7px 7px 0 0;overflow:hidden;box-shadow:3px 0 12px rgba(0,0,0,.5);background:#fff;display:none;border:1px solid #0831d9;border-bottom:0}
 #sm.open{display:block}
-#sm header{display:flex;align-items:center;gap:10px;padding:7px 9px;color:#fff;font:bold 15px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089;background:linear-gradient(#1868ce,#0e60cb 12%,#0e60cb 20%,#1164cf 32%,#1667cf 33%,#1b6cd3 47%,#1e70d9 54%,#2476dc 60%,#297ae0 65%,#3482e3 77%,#3786e5 79%,#428ee9 90%,#4791eb 100%)}
-.av{width:44px;height:44px;border-radius:4px;border:2px solid #fff;display:grid;place-items:center;font:bold 17px Tahoma;color:#fff;background:linear-gradient(135deg,#ffb347,#e2573a);box-shadow:1px 1px 3px rgba(0,0,0,.4)}
+#sm header{display:flex;align-items:center;gap:12px;padding:8px 11px;color:#fff;font:bold 17px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089;background:linear-gradient(#1868ce,#0e60cb 12%,#0e60cb 20%,#1164cf 32%,#1667cf 33%,#1b6cd3 47%,#1e70d9 54%,#2476dc 60%,#297ae0 65%,#3482e3 77%,#3786e5 79%,#428ee9 90%,#4791eb 100%)}
+.av{width:50px;height:50px;border-radius:4px;border:2px solid #fff;display:grid;place-items:center;font:bold 17px Tahoma;color:#fff;background:linear-gradient(135deg,#ffb347,#e2573a);box-shadow:1px 1px 3px rgba(0,0,0,.4)}
 .av img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 .cols{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid;border-image:linear-gradient(90deg,transparent,#f39b38,transparent) 1}
 .cols>div{padding:5px 0;display:flex;flex-direction:column}
 .cols>div+div{background:#d3e5fa;border-left:1px solid #95bdee}
-.mi{border:0;background:none;display:flex;align-items:center;gap:7px;padding:4px 8px;text-align:left;min-height:36px}
-.mi svg{width:30px;height:30px;flex:none}
-#smright .mi svg{width:22px;height:22px}
-#smright .mi{min-height:30px;color:#00136b}
+.mi{border:0;background:none;display:flex;align-items:center;gap:9px;padding:5px 10px;text-align:left;min-height:44px;font-size:13px}
+.mi svg{width:36px;height:36px;flex:none}
+#smright .mi svg{width:26px;height:26px}
+#smright .mi{min-height:36px;color:#00136b}
 .mi b{display:block}.mi small{color:#7f7f7f}
 .mi:hover,.mi:focus-visible{background:var(--sel);color:#fff!important;outline:0}.mi:hover small{color:#dde}
 .cols hr{border:0;border-top:1px solid;border-image:linear-gradient(90deg,transparent,#c5c2b2,transparent) 1;margin:4px 8px}
-.fly{position:fixed;z-index:9002;background:#fff;border:1px solid #7a96df;box-shadow:2px 2px 4px rgba(0,0,0,.4);padding:2px;display:flex;flex-direction:column;min-width:180px}
-.fly .mi{min-height:28px;color:#00136b}.fly .mi svg{width:22px;height:22px}
+.fly{position:fixed;z-index:9002;background:#fff;border:1px solid #7a96df;box-shadow:2px 2px 4px rgba(0,0,0,.4);padding:2px;display:flex;flex-direction:column;min-width:200px}
+.fly .mi{min-height:36px;color:#00136b}.fly .mi svg{width:26px;height:26px}
 .fly .mi:hover,.fly .mi:focus,#smright .mi.open{background:#316ac5;color:#fff}
 #smright .mi[data-g]::after{content:"";margin-left:auto;border:4px solid transparent;border-left:5px solid currentColor;border-right:0}
 #smright hr{border-image:linear-gradient(90deg,transparent,#95bdee,transparent) 1}
-#sm footer{display:flex;justify-content:flex-end;gap:6px;padding:6px 8px;background:linear-gradient(#4282d6,#3b85e0 4%,#418ae3 8%,#418ae3 92%,#3a7ad2)}
+#sm footer{display:flex;justify-content:flex-end;gap:8px;padding:7px 10px;font-size:13px;background:linear-gradient(#4282d6,#3b85e0 4%,#418ae3 8%,#418ae3 92%,#3a7ad2)}
 #sm footer button{border:0;background:none;color:#fff;display:flex;align-items:center;gap:5px;padding:3px 5px;border-radius:3px}
 #sm footer button:hover{background:rgba(255,255,255,.18)}
 #sm footer svg{width:22px;height:22px}
