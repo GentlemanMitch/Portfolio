@@ -205,8 +205,13 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .st-end{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line,#ddd)}
 .st-end h2{font:bold 15px Tahoma,sans-serif;color:var(--fg,#111);margin:0 0 6px}
 .story .vids{margin-top:8px}.story .vid figcaption{color:var(--muted,#777)}
-.st-light{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.9);display:grid;place-items:center;cursor:zoom-out;padding:20px}
-.st-light img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.lbx{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:grid;place-items:center;cursor:zoom-out;outline:none}
+.lbx figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lbx img{max-width:92vw;max-height:88vh;width:auto;height:auto;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.6);cursor:default}
+.lbx figcaption{color:#ccc;font:12px Tahoma,sans-serif;min-height:14px}
+.lbx-x{position:absolute;top:12px;right:16px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font:26px/36px Tahoma,sans-serif;cursor:pointer}
+.lbx-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font:bold 30px/44px Tahoma,sans-serif;cursor:pointer}
+.lbx-nav:hover,.lbx-x:hover{background:rgba(255,255,255,.3)}.lbx-nav.prev{left:16px}.lbx-nav.next{right:16px}
 @media (max-width:760px){.st-hero .hlogo~.in h1,.st-hero .hlogo~.in .sub{max-width:none}.st-hero .hlogo{top:20px;transform:none;padding:12px 14px}.st-hero .hlogo img{max-width:110px;max-height:70px}.st-hero.fit img.fg{display:none}.st-hero.fit .in{max-width:none}.st-row{grid-template-columns:1fr}.st-row.left .st-txt{order:0}.st-body{padding:0 16px}.st-step{padding-left:52px}.st-steps:before{left:17px}.st-num{width:36px;height:36px}.st-win{margin-left:0}}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:6px 0 10px}
 .vid{margin:0}
@@ -901,6 +906,7 @@ function topWin(){let best=null;W.forEach(w=>{if(!w.el.classList.contains("min")
 /* Terugknop van de browser / swipen: sluit het bovenste venster of gaat in de verkenner een map terug. */
 const NAV={quiet:true,push(){if(!this.quiet)try{history.pushState({xp:1},"")}catch(e){}}};
 addEventListener("popstate",()=>{
+ {const lb=document.querySelector(".lbx");if(lb){lb.querySelector(".lbx-x").click();return}}
  if(sm.classList.contains("open")){closeStart();return}
  const t=topWin();
  if(t&&t.id==="explorer"&&t.st&&t.st.back.length){t.body.querySelector('[data-nav="back"]').click();return}
@@ -1109,6 +1115,17 @@ function autoStory(p){const imgs=(p.images&&p.images.length?p.images:p.img?[p.im
  st.push({title:"Mijn rol",text:[`${p.role}, voor ${p.client}.`]});
  return{...p,story:st,heroFit:p.heroFit!==undefined?p.heroFit:true}}
 function carHTML(list){return`<div class="st-cars">${list.map(c=>`<figure class="car"><div class="car-box"><div class="car-track">${c.slides.map((u,k)=>`<img src="${esc(u)}" alt="${esc(c.title)} – slide ${k+1}" loading="lazy" data-zoom>`).join("")}</div>${c.slides.length>1?`<button class="car-btn prev" aria-label="Vorige slide" data-car="-1">‹</button><button class="car-btn next" aria-label="Volgende slide" data-car="1">›</button><span class="car-n">1/${c.slides.length}</span><div class="car-dots">${c.slides.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div>`:""}</div><figcaption>${esc(c.title)}</figcaption></figure>`).join("")}</div>`}
+/* Lightbox over het hele scherm: foto altijd helemaal in beeld, sluiten met klik/Esc, bladeren met pijlen. */
+function openLight(list,k){document.querySelector(".lbx")?.remove();const d=document.createElement("div");d.className="lbx";d.tabIndex=-1;
+ d.innerHTML=`<button class="lbx-x" aria-label="Sluiten">×</button>${list.length>1?`<button class="lbx-nav prev" aria-label="Vorige">‹</button><button class="lbx-nav next" aria-label="Volgende">›</button>`:""}<figure><img alt=""><figcaption></figcaption></figure>`;
+ const img=d.querySelector("img"),cap=d.querySelector("figcaption");
+ const show=n=>{k=(n+list.length)%list.length;img.src=list[k].src;cap.textContent=list.length>1?`${k+1} / ${list.length}`:""};
+ const close=()=>{d.remove();removeEventListener("keydown",key,true)};
+ const key=e=>{if(e.key==="Escape"){close();e.stopPropagation()}else if(e.key==="ArrowRight"){show(k+1);e.preventDefault()}else if(e.key==="ArrowLeft"){show(k-1);e.preventDefault()}};
+ d.addEventListener("click",e=>{if(e.target.closest(".next"))show(k+1);else if(e.target.closest(".prev"))show(k-1);else close()});
+ d.addEventListener("wheel",e=>e.preventDefault(),{passive:false});
+ let sx=null;d.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});d.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(k+(dx<0?1:-1));sx=null});
+ addEventListener("keydown",key,true);document.body.append(d);show(k);d.focus()}
 function storyPage(fi,i){
  const p0=F(fi).items[i],p=p0.story?p0:autoStory(p0),t=p.theme||{},f=F(fi);
  const vars=`--bg:${t.bg||"#fff"};--fg:${t.fg||"#111"};--acc:${t.accent||p.color[0]};--muted:${t.muted||"#666"};--line:${t.line||"#e2e2e2"};--hfont:${t.hfont||'"Trebuchet MS",Tahoma,sans-serif'};--hpos:${t.heroPos||"center"}`;
@@ -1151,7 +1168,7 @@ function openApp(fi,i){
   o.body.append(menubar([["Bestand",()=>[["Afsluiten",()=>o.close()]]],["Beeld",()=>[["Map openen",()=>explorer([fi])]]],["Help",()=>[[`Info over ${p.title}`,()=>props({icon:IC.app(p),name:p.title,type:"Toepassing",info:p.summary})]]]]));
   const v=document.createElement("div");v.className="view storyv";v.innerHTML=storyPage(fi,i);o.body.append(v);
   {v.querySelectorAll(".st-figs:not(.n1) img").forEach(im=>{const f=()=>{if(im.naturalWidth)im.style.flex=`${im.naturalWidth/im.naturalHeight} 1 0`};im.complete?f():im.addEventListener("load",f)});if(p.theme&&p.theme.bg)v.style.setProperty("--bg",p.theme.bg);v.style.position="relative";v.querySelectorAll(".car-track").forEach(t=>{const box=t.parentNode,upd=()=>{const n=t.children.length,k=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));const c=box.querySelector(".car-n");if(c)c.textContent=`${k+1}/${n}`;box.querySelectorAll(".car-dots i").forEach((d,j)=>d.classList.toggle("on",j===k));const p=box.querySelector(".prev"),q=box.querySelector(".next");if(p)p.disabled=k<=0;if(q)q.disabled=k>=n-1};t.addEventListener("scroll",upd,{passive:true});upd()});
-  v.addEventListener("click",e=>{const cb=e.target.closest("[data-car]");if(cb){const t=cb.parentNode.querySelector(".car-track");t.scrollBy({left:+cb.dataset.car*t.clientWidth});e.stopPropagation();return}const im=e.target.closest("[data-zoom]");const lb=v.querySelector(".st-light");if(lb){lb.remove();return}if(!im)return;const d=document.createElement("div");d.className="st-light";d.style.top=v.scrollTop+"px";d.style.bottom=-v.scrollTop+"px";d.innerHTML=`<img src="${im.src}" alt="">`;v.append(d)});v.addEventListener("scroll",()=>{const lb=v.querySelector(".st-light");if(lb)lb.remove()})}
+  v.addEventListener("click",e=>{const cb=e.target.closest("[data-car]");if(cb){const t=cb.parentNode.querySelector(".car-track");t.scrollBy({left:+cb.dataset.car*t.clientWidth});e.stopPropagation();return}const im=e.target.closest("[data-zoom]");if(!im)return;const all=[...v.querySelectorAll("[data-zoom]")];openLight(all.map(x=>({src:x.currentSrc||x.src,alt:x.alt})),all.indexOf(im))})}
   v.querySelector("[data-folder]").onclick=()=>explorer([fi]);
   const g=v.querySelector(".gal");if(g){let k=0;const n=p.images.length,show=j=>{k=(j+n)%n;const im=g.querySelector(".gmain img");im.src=p.images[k];im.alt=`Beeld ${k+1} van ${p.title}`;g.querySelector(".gcount").textContent=`${k+1} / ${n}`;g.querySelectorAll(".gt").forEach((b,i)=>b.classList.toggle("on",i===k));{const t=g.querySelector(".gthumbs"),b=g.querySelectorAll(".gt")[k];t.scrollLeft=b.offsetLeft-t.clientWidth/2+b.clientWidth/2}};
    g.querySelector(".gp").onclick=()=>show(k-1);g.querySelector(".gn").onclick=()=>show(k+1);g.querySelectorAll(".gt").forEach(b=>b.onclick=()=>show(+b.dataset.k));
