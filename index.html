@@ -1624,7 +1624,7 @@ function stickyNotes(){openWin("sticky",{title:"Sticky Notes",icon:IC.sticky(),w
 function openRecent(){const o=explorer(["recent"]);}
 
 /* ---------------- Windows Media Player: al mijn video's en animaties ---------------- */
-IC.wmp=()=>HD("wmp");
+IC.wmp=()=>`<svg viewBox="0 0 48 48"><image href="assets/icons/hd/wmp.png" x="5" y="5" width="38" height="38"/></svg>`;
 function mediaList(){const out=[],seen=new Set();
  FOLDERS.forEach(f=>f.items.forEach(p=>{const vs=[...(p.videos||[]),...(p.story||[]).flatMap(st=>st.videos||[])];
   vs.forEach(v=>{const key=v.src||v.vimeo||v.youtube;if(!key||v.noPlayer||seen.has(key))return;
