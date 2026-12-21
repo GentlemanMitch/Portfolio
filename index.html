@@ -528,7 +528,7 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .wmp-nav .flag{margin-top:auto;padding:10px 0 12px;display:flex;justify-content:center;background:linear-gradient(#e2eafb,#b8c9ef)}
 .wmp-nav .flag img{width:24px;opacity:.85}
 .wmp-mid{grid-column:2/4;grid-row:2;display:grid;grid-template-columns:1fr 220px;grid-template-rows:1fr 22px;background:#000;border:2px solid #0b1430;border-radius:0 8px 0 0;min-height:0;overflow:hidden}
-.wmp-stage{position:relative;background:#000;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wmp-stage{grid-column:1;grid-row:1;position:relative;background:#000;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .wmp-stage video,.wmp-stage iframe{width:100%;height:100%;border:0;background:#000;object-fit:contain}
 .wmp-idle{position:absolute;inset:18% 0 0 0;background:#000066}
 .wmp-idle:after{content:"";position:absolute;left:0;right:0;bottom:20%;height:2px;background:#1f2fa8;box-shadow:0 0 6px #3a4bff}
@@ -559,6 +559,41 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .wmp-vol::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:16px;border-radius:3px;background:linear-gradient(#fff,#c4d2f2);border:1px solid #6a80bb}
 .wmp-vol::-moz-range-thumb{width:9px;height:16px;border-radius:3px;background:linear-gradient(#fff,#c4d2f2);border:1px solid #6a80bb}
 .wmp-t{margin-left:auto;font-size:10px;color:#24407f;font-variant-numeric:tabular-nums}
+
+.wmp-it{display:grid!important;grid-template-columns:52px 1fr;align-items:center;gap:7px;padding:4px 6px!important}
+.wmp-it img,.wmp-it .ph{width:52px;height:32px;object-fit:cover;border:1px solid #23305e;background:#000;display:block}
+.wmp-it span{min-width:0}.wmp-it b{display:block}.wmp-it small{display:block;margin-top:1px;overflow:hidden;text-overflow:ellipsis}
+.wmp-page{grid-column:1/3;grid-row:1/3;z-index:5;position:relative;background:#fff;overflow:auto;color:#1b2f66;font:11px Tahoma,sans-serif}
+.wmp-page[hidden]{display:none}
+.wmp-mid{position:relative}
+.wg-h{display:flex;align-items:baseline;gap:10px;padding:10px 14px;background:linear-gradient(#3d63c4,#1c3b8c);color:#fff}
+.wg-h b{font-size:15px}.wg-h span{opacity:.85}
+.wg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:14px}
+.wg-it{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.wg-it img,.wg-it .ph{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid #9fb2df;background:#000}
+.wg-it:hover b{text-decoration:underline}.wg-it small{color:#5a6c9c}
+.wl table{width:100%;border-collapse:collapse}
+.wl th{position:sticky;top:0;text-align:left;font-weight:normal;padding:4px 8px;background:linear-gradient(#fff,#dfe6f6);border-bottom:1px solid #a9b9df;border-right:1px solid #d3dcf0}
+.wl td{padding:4px 8px;border-bottom:1px solid #eef2fb;cursor:pointer}
+.wl tr:hover td{background:#e3ebff}
+.wr-st{display:flex;align-items:center;gap:10px;margin:14px;padding:10px;border:1px solid #c5d2ef;border-radius:4px;background:linear-gradient(#fff,#eef3fd)}
+.wr-st img{width:48px;height:48px;object-fit:cover;border-radius:4px}.wr-st div{flex:1}.wr-st b,.wr-st small{display:block}.wr-st small{color:#5a6c9c;margin-top:2px}
+.wr-a{display:block;margin:0 14px 14px;width:calc(100% - 28px)}
+.wmsg{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:100%;padding:20px;background:linear-gradient(#fff,#e9effc)}
+.wmsg b{font-size:13px}.wmsg p{margin:0;max-width:320px;color:#4a5b88}
+.cd{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#9aa9c9 10% 13%,transparent 14%),conic-gradient(#e7ecf7,#b9e3ff,#f3d9ff,#fff3c4,#c9f5d2,#e7ecf7);border:1px solid #8ea0c8;box-shadow:0 2px 6px #0003}
+.cd.burn{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.wsk{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.wsk-b{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;border:1px solid #c5d2ef;border-radius:4px;background:#fff}
+.wsk-b:hover{border-color:#5b7fd0}
+.wsk-b i{width:80px;height:50px;border-radius:6px;border:1px solid #8ea0c8}
+.sk-blue i{background:linear-gradient(#f8faff,#b9c9f0)}.sk-olive i{background:linear-gradient(#fbfcf4,#c4cf9e)}.sk-silver i{background:linear-gradient(#fff,#c9c9d3)}
+.wmpw .body:has(.wmp[data-skin=olive]){background:linear-gradient(#f3f5e6,#c8d2a2)}
+.wmpw .body:has(.wmp[data-skin=silver]){background:linear-gradient(#f6f6f8,#c9c9d3)}
+.wmp[data-skin=olive] :is(.wmp-nav,.wmp-seekrow,.wmp-bar,.wmp-top,.wmp-info){filter:hue-rotate(-140deg) saturate(.55)}
+.wmp[data-skin=silver] :is(.wmp-nav,.wmp-seekrow,.wmp-bar,.wmp-top,.wmp-info){filter:grayscale(.85)}
+.wmp[data-skin=olive] .wmp-list{background:#5c6638}.wmp[data-skin=olive] .wmp-art{background:linear-gradient(#7a8550 0,#7a8550 22px,#636d3e 22px)}.wmp[data-skin=olive] .wmp-it.on{background:#9aa66a}
+.wmp[data-skin=silver] .wmp-list{background:#55565f}.wmp[data-skin=silver] .wmp-art{background:linear-gradient(#7c7d88 0,#7c7d88 22px,#61626c 22px)}.wmp[data-skin=silver] .wmp-it.on{background:#9a9ba8}
 @media (max-width:700px){.wmp{grid-template-columns:1fr;grid-template-rows:30px auto 24px 50px}.wmp-nav{display:none}.wmp-top,.wmp-mid,.wmp-seekrow,.wmp-bar{grid-column:1}.wmp-mid{grid-template-columns:1fr;grid-template-rows:200px 22px 180px}.wmp-list{grid-column:1;grid-row:3}.wmp-info{grid-row:2}}
 </style>
 </head>
@@ -1589,10 +1624,10 @@ function wmp(){openWin("wmp",{title:"Windows Media Player",icon:IC.wmp(),w:860,h
  o.body.append(menubar([["Bestand",()=>[["Afsluiten",()=>o.close()]]],["Beeld",()=>[["Volledig scherm",()=>{const v=o.body.querySelector(".wmp-stage video,.wmp-stage iframe");v&&v.requestFullscreen&&v.requestFullscreen()}]]],["Afspelen",()=>[["Afspelen/onderbreken",()=>tog()],["Vorige",()=>play(cur-1)],["Volgende",()=>play(cur+1)]]],["Help",()=>[["Info",()=>props({icon:IC.wmp(),name:"Windows Media Player",type:"Toepassing",info:`${L.length} video's en animaties uit mijn projecten`})]]]]));
  const d=document.createElement("div");d.className="wmp";
  d.innerHTML=`<div class="wmp-top"><button class="wmp-hide" title="Taakbalk verbergen" aria-label="Taakbalk verbergen">⌃</button><span class="wmp-dd">Nu afspelen</span></div>
- <nav class="wmp-nav"><button class="on">Nu afspelen</button><button>Mediagids</button><button>Kopiëren van cd</button><button>Media&shy;bibliotheek</button><button>Radio&shy;tuner</button><button>Kopiëren naar cd of apparaat</button><button>Skinkiezer</button><span class="flag"><img src="assets/ui/flag-small.png" alt=""></span></nav>
- <div class="wmp-mid"><div class="wmp-stage"><div class="wmp-idle"></div></div>
+ <nav class="wmp-nav"><button class="on" data-v="now">Nu afspelen</button><button data-v="guide">Mediagids</button><button data-v="rip">Kopiëren van cd</button><button data-v="lib">Media&shy;bibliotheek</button><button data-v="radio">Radio&shy;tuner</button><button data-v="burn">Kopiëren naar cd of apparaat</button><button data-v="skin">Skinkiezer</button><span class="flag"><img src="assets/ui/flag-small.png" alt=""></span></nav>
+ <div class="wmp-mid"><div class="wmp-page" hidden></div><div class="wmp-stage"><div class="wmp-idle"></div></div>
   <div class="wmp-info"><i></i><i class="r"></i><i class="r"></i><span class="wmp-np">Kies een video in de afspeellijst</span><i></i><i></i></div>
-  <div class="wmp-list"><div class="wmp-art"><img src="assets/icons/hd/wmp.png" alt=""></div><div class="wmp-items">${L.map((v,i)=>`<button class="wmp-it" data-k="${i}" title="${esc(v.name)} – ${esc(v.proj)}"><b>${esc(v.name)}</b></button>`).join("")}</div></div></div>
+  <div class="wmp-list"><div class="wmp-art"><img src="assets/icons/hd/wmp.png" alt=""></div><div class="wmp-items">${L.map((v,i)=>`<button class="wmp-it" data-k="${i}" title="${esc(v.name)} – ${esc(v.proj)}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy">`:`<span class="ph"></span>`}<span><b>${esc(v.name)}</b><small>${esc(v.proj)}</small></span></button>`).join("")}</div></div></div>
  <div class="wmp-seekrow"><span class="ff">◀◀</span><input class="wmp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie"><span class="ff">▶▶</span></div>
  <div class="wmp-bar"><button class="pl" aria-label="Afspelen">▶</button><button class="sp" aria-label="Stoppen">■</button><span class="pair"><button class="pv" aria-label="Vorige">⏮</button><button class="nx" aria-label="Volgende">⏭</button></span><button class="mu" aria-label="Dempen">🔈</button><input class="wmp-vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volume"><span class="wmp-t">00:00 / 00:00</span></div>`;
  o.body.append(d);
@@ -1601,9 +1636,9 @@ function wmp(){openWin("wmp",{title:"Windows Media Player",icon:IC.wmp(),w:860,h
  const ctl=on=>[seek,plb,d.querySelector(".sp")].forEach(x=>x.disabled=!on);
  function play(k){if(!L.length)return;cur=(k+L.length)%L.length;const v=L[cur];
   d.querySelectorAll(".wmp-it").forEach((b,i)=>b.classList.toggle("on",i===cur));d.querySelectorAll(".wmp-it")[cur].scrollIntoView({block:"nearest"});
-  stage.querySelectorAll("video,iframe,.wmp-idle").forEach(x=>x.remove());vid=null;np.textContent=`${v.proj} : ${v.name}`;d.querySelector(".wmp-art img").src=v.thumb||"assets/icons/hd/wmp.png";o.setTitle(`${v.name} - Windows Media Player`);
+  stage.querySelectorAll("video,iframe,.wmp-idle").forEach(x=>{if(x.pause)x.pause();x.remove()});vid=null;if(typeof radio!=="undefined"&&radio){radio.pause()}np.textContent=`${v.proj} : ${v.name}`;d.querySelector(".wmp-art img").src=v.thumb||"assets/icons/hd/wmp.png";o.setTitle(`${v.name} - Windows Media Player`);
   if(v.kind==="file"){vid=document.createElement("video");vid.src=v.src;if(v.poster)vid.poster=v.poster;vid.playsInline=true;vid.volume=+vol.value;vid.muted=wmut;stage.prepend(vid);
-   vid.ontimeupdate=()=>{seek.value=vid.duration?vid.currentTime/vid.duration*1000:0;tt.textContent=`${fmt(vid.currentTime)} / ${fmt(vid.duration)}`};
+   const V=vid;V.ontimeupdate=()=>{if(V!==vid)return;seek.value=V.duration?V.currentTime/V.duration*1000:0;tt.textContent=`${fmt(V.currentTime)} / ${fmt(V.duration)}`};
    vid.onplay=()=>plb.textContent="❚❚";vid.onpause=()=>plb.textContent="▶";vid.onended=()=>play(cur+1);vid.onclick=()=>tog();
    ctl(true);vid.play().catch(()=>{})}
   else{const f=document.createElement("iframe");f.allow="autoplay; fullscreen; picture-in-picture";f.allowFullscreen=true;f.title=v.name;
@@ -1616,6 +1651,27 @@ function wmp(){openWin("wmp",{title:"Windows Media Player",icon:IC.wmp(),w:860,h
  vol.oninput=()=>{if(vid)vid.volume=+vol.value};let wmut=false;d.querySelector(".mu").onclick=e=>{wmut=!wmut;e.currentTarget.textContent=wmut?"🔇":"🔈";if(vid)vid.muted=wmut};
  d.querySelector(".wmp-hide").onclick=()=>d.querySelector(".wmp-nav").style.display=d.querySelector(".wmp-nav").style.display?"":"none";
  d.querySelector(".wmp-items").onclick=e=>{const b=e.target.closest(".wmp-it");if(b)play(+b.dataset.k)};
+
+ const AUD=[];FOLDERS.forEach(f=>f.items.forEach(p=>[p.audio,...(p.story||[]).map(x=>x.audio)].forEach(a=>{if(a&&!AUD.some(x=>x.src===a.src))AUD.push({...a,proj:p.title,thumb:p.icon||p.logo||p.img})})));
+ const page=d.querySelector(".wmp-page"),dd=d.querySelector(".wmp-dd"),NAMES={now:"Nu afspelen",guide:"Mediagids",rip:"Kopiëren van cd",lib:"Mediabibliotheek",radio:"Radiotuner",burn:"Kopiëren naar cd of apparaat",skin:"Skinkiezer"};
+ let radio=null;
+ const thumbs=L.map((v,i)=>`<button class="wg-it" data-k="${i}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy">`:`<span class="ph"></span>`}<b>${esc(v.name)}</b><small>${esc(v.proj)}</small></button>`).join("");
+ const VIEWS={
+  guide:()=>`<div class="wg"><div class="wg-h"><b>WindowsMedia.com</b><span>Mediagids · uitgelicht werk van Mitch</span></div><div class="wg-grid">${thumbs}</div></div>`,
+  lib:()=>`<div class="wl"><table><thead><tr><th>Titel</th><th>Project</th><th>Bron</th></tr></thead><tbody>${L.map((v,i)=>`<tr data-k="${i}"><td>${esc(v.name)}</td><td>${esc(v.proj)}</td><td>${v.kind==="file"?"Videobestand":v.kind==="yt"?"YouTube":"Vimeo"}</td></tr>`).join("")}${AUD.map((a,i)=>`<tr data-a="${i}"><td>${esc(a.title)}</td><td>${esc(a.proj)}</td><td>Audio · ${esc(a.length||"")}</td></tr>`).join("")}</tbody></table></div>`,
+  radio:()=>`<div class="wr"><div class="wg-h"><b>Radiotuner</b><span>Mijn eigen zender</span></div>${AUD.map((a,i)=>`<div class="wr-st"><img src="${esc(a.thumb||"assets/icons/hd/wmp.png")}" alt=""><div><b>${esc(a.title)}</b><small>${esc(a.proj)} · ${esc(a.length||"")}</small></div><button class="xpbtn" data-a="${i}">Afspelen</button></div>`).join("")}<audio class="wr-a" controls preload="none"></audio></div>`,
+  rip:()=>`<div class="wmsg"><div class="cd"></div><b>Geen cd gevonden in station D:</b><p>Plaats een audio-cd om te kopiëren. Of kijk in de Mediabibliotheek, daar staat al mijn werk al klaar.</p><button class="xpbtn" data-go="lib">Naar Mediabibliotheek</button></div>`,
+  burn:()=>`<div class="wmsg"><div class="cd burn"></div><b>Geen apparaat aangesloten</b><p>Sluit een cd-brander of mp3-speler aan. Liever echt samenwerken? Stuur me een bericht.</p><button class="xpbtn" data-mail>Contact opnemen</button></div>`,
+  skin:()=>`<div class="wmsg"><b>Kies een skin</b><div class="wsk">${[["blue","Windows XP (blauw)"],["olive","Olijfgroen"],["silver","Zilver"]].map(([k,n])=>`<button class="wsk-b sk-${k}" data-skin="${k}"><i></i>${n}</button>`).join("")}</div></div>`};
+ function view(k){d.querySelectorAll(".wmp-nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===k));dd.textContent=NAMES[k];
+  if(k==="now"){page.hidden=true;page.innerHTML="";return}page.hidden=false;page.innerHTML=VIEWS[k]();page.className="wmp-page v-"+k}
+ d.querySelector(".wmp-nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)view(b.dataset.v)};
+ page.onclick=e=>{const k=e.target.closest("[data-k]");if(k){view("now");play(+k.dataset.k);return}
+  const a=e.target.closest("[data-a]");if(a){const au=AUD[+a.dataset.a];if(vid)vid.pause();if(!page.querySelector(".wr-a"))view("radio");const el=page.querySelector(".wr-a");el.src=au.src;el.volume=+vol.value;el.play().catch(()=>{});radio=el;np.textContent=`Radio : ${au.title}`;return}
+  const g=e.target.closest("[data-go]");if(g){view(g.dataset.go);return}
+  if(e.target.closest("[data-mail]")){APPS.contact();return}
+  const sk=e.target.closest("[data-skin]");if(sk){d.dataset.skin=sk.dataset.skin;store.set("wmpskin",sk.dataset.skin)}};
+ d.dataset.skin=store.get("wmpskin","blue");
  seek.disabled=true;d.querySelector(".sp").disabled=true;
 }})}
 
