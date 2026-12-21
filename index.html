@@ -598,6 +598,8 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .di.drop{background:rgba(49,106,197,.45);outline:1px dotted #fff;border-radius:3px}
 .di[hidden]{display:none}
 .wmp-vis{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dghost{position:fixed;z-index:99999;width:72px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;opacity:.75;font:11px Tahoma,sans-serif;color:#fff;text-shadow:1px 1px 1px #000;cursor:no-drop}
+.dghost svg{width:40px;height:40px}.dghost.ok{opacity:.95}
 </style>
 </head>
 <body>
@@ -1166,11 +1168,21 @@ function buildExp(o){
  view.addEventListener("click",e=>{
   const nav=e.target.closest("[data-pn]");if(nav){go(o,[s.path[0],s.path[1]+ +nav.dataset.pn]);return}
   const up=e.target.closest("[data-pu]");if(up){go(o,[s.path[0]]);return}
-  const b=pick(e);
+  const b=pick(e);if(b&&b.dataset.nodrag)return;
   if(!b){view.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));o.sel=null;status(o);return}
   if(coarse||e.detail===0){openItem(o,s.items[b.dataset.i]);return}
   view.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");o.sel=s.items[b.dataset.i];status(o);
  });
+ /* verwijderde pictogrammen uit de prullenbak terugslepen naar het bureaublad */
+ view.addEventListener("pointerdown",e=>{const b=pick(e);if(!b||e.button!==0)return;const it=s.items[b.dataset.i];if(!it||!it.dk)return;e.preventDefault();
+  const sx=e.clientX,sy=e.clientY;let gh=null;
+  const mv=ev=>{if(!gh){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;gh=document.createElement("div");gh.className="dghost";gh.innerHTML=it.icon+`<span>${esc(it.name)}</span>`;document.body.append(gh)}
+   gh.style.left=ev.clientX-36+"px";gh.style.top=ev.clientY-24+"px";{const t=document.elementFromPoint(ev.clientX,ev.clientY);gh.classList.toggle("ok",!!t&&!t.closest(".win")&&!!t.closest("#desk,#icons"))}};
+  const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(!gh)return;gh.remove();b.dataset.nodrag=1;setTimeout(()=>delete b.dataset.nodrag,0);
+   const t=document.elementFromPoint(ev.clientX,ev.clientY);if(!t||t.closest(".win,#taskbar,.taskbar")||!t.closest("#desk,#icons"))return;
+   const R=icons.getBoundingClientRect(),x=Math.max(0,Math.min(Math.round((ev.clientX-R.left-50)/GX)*GX+14,icons.clientWidth-GX)),y=Math.max(0,Math.min(Math.round((ev.clientY-R.top-40)/GY)*GY+14,icons.clientHeight-GY));
+   POS[it.dk]=[x,y];store.set("pos7",POS);restoreIcon(it.dk);layout()};
+  addEventListener("pointermove",mv);addEventListener("pointerup",up)});
  view.addEventListener("dblclick",e=>{const b=pick(e);if(b)openItem(o,s.items[b.dataset.i])});
  view.addEventListener("keydown",e=>{const b=pick(e);if(b&&e.key==="Enter")openItem(o,s.items[b.dataset.i])});
  view.addEventListener("contextmenu",e=>{const b=pick(e);e.preventDefault();
@@ -1193,7 +1205,7 @@ function groups(p,q){
  if(q){const t=q.toLowerCase(),res=[];FOLDERS.forEach((f,fi)=>f.items.forEach((p2,i)=>{if([p2.title,p2.type,f.name,p2.summary,p2.body,p2.client,...p2.tags,when(p2)].join(" ").toLowerCase().includes(t))res.push(app(fi,p2,i))}));return[{h:`Zoekresultaten voor "${q}"`,items:res}]}
  if(p[0]==="recent"){const all=[];FOLDERS.forEach((f,fi)=>f.items.forEach((p2,i)=>all.push({fi,i,p2,ord:all.length})));const rk=t=>{const i=RECENT.indexOf(t);return i<0?999:i};all.sort((a,b)=>RECENT.length?(rk(a.p2.title)-rk(b.p2.title)):((b.p2.year-a.p2.year)||(a.ord-b.ord)));
   return[{h:"Mijn recentste werk",items:all.slice(0,RECENT_COUNT).map(({fi,i,p2})=>({...app(fi,p2,i),sub:`${p2.type} · ${when(p2)}`}))}]}
- if(p[0]==="bin")return[...(TRASH.length?[{h:"Verwijderde pictogrammen",items:TRASH.map(k=>{const d=DESK.find(x=>x[0]===k);return{icon:d[2](),name:d[1],sub:"Dubbelklik om terug te zetten",type:"Snelkoppeling",col3:"",info:"Van het bureaublad. Openen zet hem terug.",app:()=>restoreIcon(k)}})}]:[]),{h:"Bestanden",items:[{icon:IC.txt(),name:"portfolio-FINAL-v3.html",sub:"HTML-document",type:"HTML-document",col3:"2019",info:"Mijn allereerste portfolio. Met een marquee.",app:()=>notepad("old","portfolio-FINAL-v3.html",`<html>\n<body bgcolor="#000000">\n<marquee>Welkom op mijn site!!!</marquee>\n<img src="under-construction.gif">\n<!-- bezoekersteller: 000042 -->\n</body>\n</html>\n\n(Goed dat deze in de prullenbak ligt.)`)}]}];
+ if(p[0]==="bin")return[...(TRASH.length?[{h:"Verwijderde pictogrammen",items:TRASH.map(k=>{const d=DESK.find(x=>x[0]===k);return{icon:d[2](),name:d[1],sub:"Sleep naar het bureaublad om terug te zetten",type:"Snelkoppeling",col3:"",info:"Van het bureaublad. Sleep naar het bureaublad of dubbelklik om terug te zetten.",dk:k,app:()=>restoreIcon(k)}})}]:[]),{h:"Bestanden",items:[{icon:IC.txt(),name:"portfolio-FINAL-v3.html",sub:"HTML-document",type:"HTML-document",col3:"2019",info:"Mijn allereerste portfolio. Met een marquee.",app:()=>notepad("old","portfolio-FINAL-v3.html",`<html>\n<body bgcolor="#000000">\n<marquee>Welkom op mijn site!!!</marquee>\n<img src="under-construction.gif">\n<!-- bezoekersteller: 000042 -->\n</body>\n</html>\n\n(Goed dat deze in de prullenbak ligt.)`)}]}];
  if(p.length===2&&p[1]===-1){const f=F(p[0]);return[{h:`${OLDF} · ${f.label}`,items:f.items.map((p2,i)=>[p2,i]).filter(([p2])=>p2.old).map(([p2,i])=>app(p[0],p2,i))}]}
  if(p.length===1){const f=F(p[0]),olds=f.items.filter(x=>x.old);const its=f.items.map((p2,i)=>[p2,i]).filter(([p2])=>!p2.old).map(([p2,i])=>app(p[0],p2,i));
   if(olds.length)its.push({icon:IC.dusty(),name:OLDF,sub:`Stoffig · ${plural(olds.length,"app","apps")}`,type:"Bestandsmap",col3:"",info:"Schoolprojecten van vroeger. Pas op voor spinnen.",go:[p[0],-1]});
