@@ -595,6 +595,9 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .wmp[data-skin=olive] .wmp-list{background:#5c6638}.wmp[data-skin=olive] .wmp-art{background:linear-gradient(#7a8550 0,#7a8550 22px,#636d3e 22px)}.wmp[data-skin=olive] .wmp-it.on{background:#9aa66a}
 .wmp[data-skin=silver] .wmp-list{background:#55565f}.wmp[data-skin=silver] .wmp-art{background:linear-gradient(#7c7d88 0,#7c7d88 22px,#61626c 22px)}.wmp[data-skin=silver] .wmp-it.on{background:#9a9ba8}
 @media (max-width:700px){.wmp{grid-template-columns:1fr;grid-template-rows:30px auto 24px 50px}.wmp-nav{display:none}.wmp-top,.wmp-mid,.wmp-seekrow,.wmp-bar{grid-column:1}.wmp-mid{grid-template-columns:1fr;grid-template-rows:200px 22px 180px}.wmp-list{grid-column:1;grid-row:3}.wmp-info{grid-row:2}}
+.di.drop{background:rgba(49,106,197,.45);outline:1px dotted #fff;border-radius:3px}
+.di[hidden]{display:none}
+.wmp-vis{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -1152,6 +1155,8 @@ function buildExp(o){
   const a=e.target.closest("[data-app]");if(a){APPS[a.dataset.app]();return}
   const c=e.target.closest("[data-act]");if(!c)return;
   if(c.dataset.act==="search")si.focus();
+  if(c.dataset.act==="restoreall"){TRASH=[];store.set("trash",TRASH);refreshDesk()}
+  if(c.dataset.act==="empty")emptyBin();
   if(c.dataset.act==="view")setView(o,s.view==="tiles"?"details":"tiles");
   if(c.dataset.act==="desktop")W.forEach(w=>w.el.classList.add("min")),W.forEach(w=>w.task.classList.remove("on"));
  };
@@ -1188,7 +1193,7 @@ function groups(p,q){
  if(q){const t=q.toLowerCase(),res=[];FOLDERS.forEach((f,fi)=>f.items.forEach((p2,i)=>{if([p2.title,p2.type,f.name,p2.summary,p2.body,p2.client,...p2.tags,when(p2)].join(" ").toLowerCase().includes(t))res.push(app(fi,p2,i))}));return[{h:`Zoekresultaten voor "${q}"`,items:res}]}
  if(p[0]==="recent"){const all=[];FOLDERS.forEach((f,fi)=>f.items.forEach((p2,i)=>all.push({fi,i,p2,ord:all.length})));const rk=t=>{const i=RECENT.indexOf(t);return i<0?999:i};all.sort((a,b)=>RECENT.length?(rk(a.p2.title)-rk(b.p2.title)):((b.p2.year-a.p2.year)||(a.ord-b.ord)));
   return[{h:"Mijn recentste werk",items:all.slice(0,RECENT_COUNT).map(({fi,i,p2})=>({...app(fi,p2,i),sub:`${p2.type} · ${when(p2)}`}))}]}
- if(p[0]==="bin")return[{h:"Bestanden",items:[{icon:IC.txt(),name:"portfolio-FINAL-v3.html",sub:"HTML-document",type:"HTML-document",col3:"2019",info:"Mijn allereerste portfolio. Met een marquee.",app:()=>notepad("old","portfolio-FINAL-v3.html",`<html>\n<body bgcolor="#000000">\n<marquee>Welkom op mijn site!!!</marquee>\n<img src="under-construction.gif">\n<!-- bezoekersteller: 000042 -->\n</body>\n</html>\n\n(Goed dat deze in de prullenbak ligt.)`)}]}];
+ if(p[0]==="bin")return[...(TRASH.length?[{h:"Verwijderde pictogrammen",items:TRASH.map(k=>{const d=DESK.find(x=>x[0]===k);return{icon:d[2](),name:d[1],sub:"Dubbelklik om terug te zetten",type:"Snelkoppeling",col3:"",info:"Van het bureaublad. Openen zet hem terug.",app:()=>restoreIcon(k)}})}]:[]),{h:"Bestanden",items:[{icon:IC.txt(),name:"portfolio-FINAL-v3.html",sub:"HTML-document",type:"HTML-document",col3:"2019",info:"Mijn allereerste portfolio. Met een marquee.",app:()=>notepad("old","portfolio-FINAL-v3.html",`<html>\n<body bgcolor="#000000">\n<marquee>Welkom op mijn site!!!</marquee>\n<img src="under-construction.gif">\n<!-- bezoekersteller: 000042 -->\n</body>\n</html>\n\n(Goed dat deze in de prullenbak ligt.)`)}]}];
  if(p.length===2&&p[1]===-1){const f=F(p[0]);return[{h:`${OLDF} · ${f.label}`,items:f.items.map((p2,i)=>[p2,i]).filter(([p2])=>p2.old).map(([p2,i])=>app(p[0],p2,i))}]}
  if(p.length===1){const f=F(p[0]),olds=f.items.filter(x=>x.old);const its=f.items.map((p2,i)=>[p2,i]).filter(([p2])=>!p2.old).map(([p2,i])=>app(p[0],p2,i));
   if(olds.length)its.push({icon:IC.dusty(),name:OLDF,sub:`Stoffig · ${plural(olds.length,"app","apps")}`,type:"Bestandsmap",col3:"",info:"Schoolprojecten van vroeger. Pas op voor spinnen.",go:[p[0],-1]});
@@ -1218,7 +1223,8 @@ function renderExp(o){
   tasks=(pr.link?`<a href="${esc(pr.link)}" target="_blank" rel="noopener">${i16(IC.globe())}Project online bekijken</a>`:"")
    +(p[1]<n-1?lk(IC.back(1),"Volgend project",`data-go="${p[0]}/${p[1]+1}"`):"")+(p[1]>0?lk(IC.back(),"Vorig project",`data-go="${p[0]}/${p[1]-1}"`):"")
    +(pr.old?lk(IC.dusty(),`Naar ${OLDF}`,`data-go="${p[0]}/-1"`):lk(IC.up(),`Naar ${F(p[0]).label}`,`data-go="${p[0]}"`));
- }else tasks=lk(IC.search(),"Zoeken in projecten",'data-act="search"')+lk(IC.views(),s.view==="tiles"?"Details weergeven":"Tegels weergeven",'data-act="view"')+lk(IC.mail(),"Stuur me een bericht",'data-app="contact"');
+ }else if(p[0]==="bin")tasks=(TRASH.length?lk(IC.back(),"Alle items terugzetten",'data-act="restoreall"')+lk(IC.bin(),"Prullenbak leegmaken",'data-act="empty"'):lk(IC.bin(),"Prullenbak is leeg (op dit bestand na)",'data-act="none"'));
+ else tasks=lk(IC.search(),"Zoeken in projecten",'data-act="search"')+lk(IC.views(),s.view==="tiles"?"Details weergeven":"Tegels weergeven",'data-act="view"')+lk(IC.mail(),"Stuur me een bericht",'data-app="contact"');
  const others=lk(IC.pc(),"Bureaublad",'data-act="desktop"')+(p.length||s.q?lk(IC.docs(),"Mijn projecten",'data-go=""'):"")
   +FOLDERS.map((f,fi)=>fi===p[0]&&p.length===1?"":lk(IC.pfolder(f),f.label,`data-go="${fi}"`)).join("")
   +(p[0]!=="recent"?lk(IC.star(),"Recent werk",'data-go="recent"'):"")+lk(IC.cv(),"Mijn CV",'data-app="cv"')+(p[0]!=="bin"?lk(IC.bin(),"Prullenbak",'data-go="bin"'):"");
@@ -1611,7 +1617,8 @@ function mediaList(){const out=[],seen=new Set();
  FOLDERS.forEach(f=>f.items.forEach(p=>{const vs=[...(p.videos||[]),...(p.story||[]).flatMap(st=>st.videos||[])];
   vs.forEach(v=>{const key=v.src||v.vimeo||v.youtube;if(!key||v.noPlayer||seen.has(key))return;
    const kind=v.src?"file":v.vimeo?"vimeo":v.youtube&&v.embed?"yt":null;if(!kind)return;seen.add(key);
-   out.push({...v,kind,proj:p.title,thumb:v.poster||(v.youtube?`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`:p.hero||p.img||""),name:v.title||p.title})})}));
+   out.push({...v,kind,proj:p.title,thumb:v.poster||(v.youtube?`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`:p.hero||p.img||""),name:v.title||p.title})});
+  [p.audio,...(p.story||[]).map(x=>x.audio)].forEach(a=>{if(!a||seen.has(a.src))return;seen.add(a.src);out.push({src:a.src,kind:"audio",proj:p.title,name:a.title,length:a.length,thumb:p.icon||p.logo||p.img||""})})}));
  return out}
 function wmp(){openWin("wmp",{title:"Windows Media Player",icon:IC.wmp(),w:860,h:540,cls:"wmpw",render:o=>{
  if(o.init)return;o.init=1;const L=mediaList();
@@ -1621,7 +1628,7 @@ function wmp(){openWin("wmp",{title:"Windows Media Player",icon:IC.wmp(),w:860,h
  <nav class="wmp-nav"><button class="on" data-v="now">Nu afspelen</button><button data-v="guide">Mediagids</button><button data-v="rip">Kopiëren van cd</button><button data-v="lib">Media&shy;bibliotheek</button><button data-v="radio">Radio&shy;tuner</button><button data-v="burn">Kopiëren naar cd of apparaat</button><button data-v="skin">Skinkiezer</button><span class="flag"><img src="assets/ui/flag-small.png" alt=""></span></nav>
  <div class="wmp-mid"><div class="wmp-page" hidden></div><div class="wmp-stage"><div class="wmp-idle"></div></div>
   <div class="wmp-info"><i></i><i class="r"></i><i class="r"></i><span class="wmp-np">Kies een video in de afspeellijst</span><i></i><i></i></div>
-  <div class="wmp-list"><div class="wmp-art"><img src="assets/icons/hd/wmp.png" alt=""></div><div class="wmp-items">${L.map((v,i)=>`<button class="wmp-it" data-k="${i}" title="${esc(v.name)} – ${esc(v.proj)}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy">`:`<span class="ph"></span>`}<span><b>${esc(v.name)}</b><small>${esc(v.proj)}</small></span></button>`).join("")}</div></div></div>
+  <div class="wmp-list"><div class="wmp-art"><img src="assets/icons/hd/wmp.png" alt=""></div><div class="wmp-items">${L.map((v,i)=>`<button class="wmp-it" data-k="${i}" title="${esc(v.name)} – ${esc(v.proj)}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy">`:`<span class="ph"></span>`}<span><b>${esc(v.name)}</b><small>${esc(v.proj)}${v.kind==="audio"?" · podcast":""}</small></span></button>`).join("")}</div></div></div>
  <div class="wmp-seekrow"><span class="ff">◀◀</span><input class="wmp-seek" type="range" min="0" max="1000" value="0" aria-label="Positie"><span class="ff">▶▶</span></div>
  <div class="wmp-bar"><button class="pl" aria-label="Afspelen">▶</button><button class="sp" aria-label="Stoppen">■</button><span class="pair"><button class="pv" aria-label="Vorige">⏮</button><button class="nx" aria-label="Volgende">⏭</button></span><button class="mu" aria-label="Dempen">🔈</button><input class="wmp-vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volume"><span class="wmp-t">00:00 / 00:00</span></div>`;
  o.body.append(d);
@@ -1630,14 +1637,26 @@ function wmp(){openWin("wmp",{title:"Windows Media Player",icon:IC.wmp(),w:860,h
  const ctl=on=>[seek,plb,d.querySelector(".sp")].forEach(x=>x.disabled=!on);
  function play(k){if(!L.length)return;cur=(k+L.length)%L.length;const v=L[cur];
   d.querySelectorAll(".wmp-it").forEach((b,i)=>b.classList.toggle("on",i===cur));d.querySelectorAll(".wmp-it")[cur].scrollIntoView({block:"nearest"});
-  stage.querySelectorAll("video,iframe,.wmp-idle").forEach(x=>{if(x.pause)x.pause();x.remove()});vid=null;if(typeof radio!=="undefined"&&radio){radio.pause()}np.textContent=`${v.proj} : ${v.name}`;d.querySelector(".wmp-art img").src=v.thumb||"assets/icons/hd/wmp.png";o.setTitle(`${v.name} - Windows Media Player`);
-  if(v.kind==="file"){vid=document.createElement("video");vid.src=v.src;if(v.poster)vid.poster=v.poster;vid.playsInline=true;vid.volume=+vol.value;vid.muted=wmut;stage.prepend(vid);
+  stage.querySelectorAll("video,audio,iframe,canvas,.wmp-idle").forEach(x=>{if(x.pause)x.pause();x.remove()});vid=null;if(typeof radio!=="undefined"&&radio){radio.pause()}np.textContent=`${v.proj} : ${v.name}`;d.querySelector(".wmp-art img").src=v.thumb||"assets/icons/hd/wmp.png";o.setTitle(`${v.name} - Windows Media Player`);
+  if(v.kind==="file"||v.kind==="audio"){const au=v.kind==="audio";vid=document.createElement(au?"audio":"video");vid.src=v.src;if(v.poster)vid.poster=v.poster;
+   if(au){const cv=document.createElement("canvas");cv.className="wmp-vis";stage.prepend(cv);visual(cv,vid,v)}vid.playsInline=true;vid.volume=+vol.value;vid.muted=wmut;stage.prepend(vid);
    const V=vid;V.ontimeupdate=()=>{if(V!==vid)return;seek.value=V.duration?V.currentTime/V.duration*1000:0;tt.textContent=`${fmt(V.currentTime)} / ${fmt(V.duration)}`};
    vid.onplay=()=>plb.textContent="❚❚";vid.onpause=()=>plb.textContent="▶";vid.onended=()=>play(cur+1);vid.onclick=()=>tog();
    ctl(true);vid.play().catch(()=>{})}
   else{const f=document.createElement("iframe");f.allow="autoplay; fullscreen; picture-in-picture";f.allowFullscreen=true;f.title=v.name;
    f.src=v.kind==="yt"?`https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&autoplay=1`:`https://player.vimeo.com/video/${v.vimeo}?dnt=1&title=0&byline=0&portrait=0&autoplay=1`;
    stage.prepend(f);ctl(false);seek.value=0;tt.textContent="--:-- / --:--";plb.textContent="▶"}}
+
+ /* Visualisatie voor audio, zoals de "Ambience"-weergave van WMP */
+ function visual(cv,el,v){const g=cv.getContext("2d"),art=new Image();art.src=v.thumb||"assets/icons/hd/wmp.png";let an=null,buf=null;
+  try{const AC=window.AudioContext||window.webkitAudioContext;const ac=window._wmpAC||(window._wmpAC=new AC());const src=ac.createMediaElementSource(el);an=ac.createAnalyser();an.fftSize=128;src.connect(an);an.connect(ac.destination);buf=new Uint8Array(an.frequencyBinCount);el.addEventListener("play",()=>ac.resume())}catch(e){an=null}
+  const draw=t=>{if(!cv.isConnected)return;const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight;g.fillStyle="#000033";g.fillRect(0,0,W,H);
+   const n=48,bw=W/n;if(an)an.getByteFrequencyData(buf);
+   for(let i=0;i<n;i++){const val=an?buf[Math.floor(i*buf.length/n)]/255:(el.paused?.05:.25+.25*Math.sin(t/300+i*.6)*Math.sin(t/700+i*.2)+.2);const h=Math.max(2,val*H*.55);
+    const gr=g.createLinearGradient(0,H,0,H-h);gr.addColorStop(0,"#1f3fd6");gr.addColorStop(.6,"#45b0ff");gr.addColorStop(1,"#c6f0ff");g.fillStyle=gr;g.fillRect(i*bw+1,H-h,bw-2,h);g.globalAlpha=.18;g.fillRect(i*bw+1,H,bw-2,h*.35);g.globalAlpha=1}
+   const S=Math.min(W,H)*.38;if(art.complete&&art.naturalWidth){g.save();g.shadowColor="#45b0ff";g.shadowBlur=24;g.drawImage(art,(W-S)/2,H*.12,S,S);g.restore()}
+   g.fillStyle="#cfe0ff";g.font="bold 13px Tahoma";g.textAlign="center";g.fillText(v.name,W/2,H*.12+S+22);
+   requestAnimationFrame(draw)};requestAnimationFrame(draw)}
  function tog(){if(!vid){if(cur<0)play(0);return}vid.paused?vid.play():vid.pause()}
  plb.onclick=tog;d.querySelector(".pv").onclick=()=>play(cur-1);d.querySelector(".nx").onclick=()=>play(cur+1);
  d.querySelector(".sp").onclick=()=>{if(vid){vid.pause();vid.currentTime=0}};
@@ -1652,7 +1671,7 @@ function wmp(){openWin("wmp",{title:"Windows Media Player",icon:IC.wmp(),w:860,h
  const thumbs=L.map((v,i)=>`<button class="wg-it" data-k="${i}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy">`:`<span class="ph"></span>`}<b>${esc(v.name)}</b><small>${esc(v.proj)}</small></button>`).join("");
  const VIEWS={
   guide:()=>`<div class="wg"><div class="wg-h"><b>WindowsMedia.com</b><span>Mediagids · uitgelicht werk van Mitch</span></div><div class="wg-grid">${thumbs}</div></div>`,
-  lib:()=>`<div class="wl"><table><thead><tr><th>Titel</th><th>Project</th><th>Bron</th></tr></thead><tbody>${L.map((v,i)=>`<tr data-k="${i}"><td>${esc(v.name)}</td><td>${esc(v.proj)}</td><td>${v.kind==="file"?"Videobestand":v.kind==="yt"?"YouTube":"Vimeo"}</td></tr>`).join("")}${AUD.map((a,i)=>`<tr data-a="${i}"><td>${esc(a.title)}</td><td>${esc(a.proj)}</td><td>Audio · ${esc(a.length||"")}</td></tr>`).join("")}</tbody></table></div>`,
+  lib:()=>`<div class="wl"><table><thead><tr><th>Titel</th><th>Project</th><th>Bron</th></tr></thead><tbody>${L.map((v,i)=>`<tr data-k="${i}"><td>${esc(v.name)}</td><td>${esc(v.proj)}</td><td>${v.kind==="file"?"Videobestand":v.kind==="audio"?"Audio · "+esc(v.length||""):v.kind==="yt"?"YouTube":"Vimeo"}</td></tr>`).join("")}</tbody></table></div>`,
   radio:()=>`<div class="wr"><div class="wg-h"><b>Radiotuner</b><span>Mijn eigen zender</span></div>${AUD.map((a,i)=>`<div class="wr-st"><img src="${esc(a.thumb||"assets/icons/hd/wmp.png")}" alt=""><div><b>${esc(a.title)}</b><small>${esc(a.proj)} · ${esc(a.length||"")}</small></div><button class="xpbtn" data-a="${i}">Afspelen</button></div>`).join("")}<audio class="wr-a" controls preload="none"></audio></div>`,
   rip:()=>`<div class="wmsg"><div class="cd"></div><b>Geen cd gevonden in station D:</b><p>Plaats een audio-cd om te kopiëren. Of kijk in de Mediabibliotheek, daar staat al mijn werk al klaar.</p><button class="xpbtn" data-go="lib">Naar Mediabibliotheek</button></div>`,
   burn:()=>`<div class="wmsg"><div class="cd burn"></div><b>Geen apparaat aangesloten</b><p>Sluit een cd-brander of mp3-speler aan. Liever echt samenwerken? Stuur me een bericht.</p><button class="xpbtn" data-mail>Contact opnemen</button></div>`,
@@ -1675,17 +1694,25 @@ const APPS={
 };
 
 /* ---------------- bureaublad-iconen ---------------- */
-const DESK=[["projects","Mijn projecten",IC.docs],["contact","Contact",IC.mail],["cv","Mijn CV",IC.cv],["about","Over mij.txt",IC.txt],["mines","Mijnenveger",IC.mine],["notepad","Kladblok",IC.note],["wmp","Windows Media Player",IC.wmp],["bin","Prullenbak",IC.bin]];
-const GX=102,GY=102;let POS=store.get("pos6",{});
+const DESK=[["bin","Prullenbak",IC.bin],["projects","Mijn projecten",IC.docs],["contact","Contact",IC.mail],["cv","Mijn CV",IC.cv],["about","Over mij.txt",IC.txt],["mines","Mijnenveger",IC.mine],["notepad","Kladblok",IC.note],["wmp","Windows Media Player",IC.wmp]];
+/* Pictogrammen die in de prullenbak zijn gegooid (TRASH) of definitief weg zijn na leegmaken (GONE). */
+let TRASH=store.get("trash",[]),GONE=store.get("gone",[]);
+const gone=k=>TRASH.includes(k)||GONE.includes(k);
+const GX=102,GY=102;let POS=store.get("pos7",{});
 const icons=$("#icons");
-icons.innerHTML=DESK.map(([k,t,i])=>`<button class="di" role="listitem" data-app="${k}">${i()}<span>${t}</span></button>`).join("");
+icons.innerHTML=DESK.map(([k,t,i])=>`<button class="di" role="listitem" data-app="${k}"${gone(k)?" hidden":""}>${i()}<span>${t}</span></button>`).join("");
 function layout(){
  const H=icons.clientHeight,Wd=icons.clientWidth,rows=Math.max(1,Math.floor((H-8)/GY)),used=new Set();
  DESK.forEach(([k],i)=>{const b=icons.querySelector(`[data-app="${k}"]`);let x,y;
   if(POS[k]){x=Math.min(POS[k][0],Wd-GX);y=Math.min(POS[k][1],H-GY)}
-    else{const perCol=Math.max(1,rows),c2=Wd<500?1:2;if(k==="bin")i=DESK.length;const col=Math.floor(i/(perCol*c2))*c2+(i%c2),row=Math.floor(i/c2)%perCol;x=col*GX+14;y=row*GY+14}
+    else{const perCol=Math.max(1,rows),c2=Wd<500?1:2;const col=Math.floor(i/(perCol*c2))*c2+(i%c2),row=Math.floor(i/c2)%perCol;x=col*GX+14;y=row*GY+14}
   b.style.left=x+"px";b.style.top=y+"px"});
 }
+
+function refreshDesk(){icons.querySelectorAll(".di").forEach(d=>d.hidden=gone(d.dataset.app));W.forEach(w=>{if(w.st&&w.st.path&&w.st.path[0]==="bin")renderExp(w)})}
+function trashIcon(k){if(k==="bin"||gone(k))return;TRASH.push(k);store.set("trash",TRASH);SND.click();refreshDesk()}
+function restoreIcon(k){TRASH=TRASH.filter(x=>x!==k);store.set("trash",TRASH);refreshDesk()}
+function emptyBin(){GONE=[...GONE,...TRASH];TRASH=[];store.set("gone",GONE);store.set("trash",TRASH);refreshDesk()}
 const clearSel=()=>icons.querySelectorAll(".di.sel").forEach(x=>x.classList.remove("sel"));
 icons.addEventListener("click",e=>{const b=e.target.closest(".di");if(!b||b.dataset.dragged)return;
  if(coarse||e.detail===0){APPS[b.dataset.app]();return}
@@ -1704,15 +1731,17 @@ icons.addEventListener("pointerdown",e=>{
   addEventListener("pointermove",mv);addEventListener("pointerup",up);return;
  }
  const ox=b.offsetLeft,oy=b.offsetTop;let moved=false;
- const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;b.classList.add("drag");b.style.left=ox+dx+"px";b.style.top=oy+dy+"px"};
- const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(!moved)return;
-  b.classList.remove("drag");const x=Math.max(0,Math.min(Math.round((b.offsetLeft-14)/GX)*GX+14,icons.clientWidth-GX)),y=Math.max(0,Math.min(Math.round((b.offsetTop-14)/GY)*GY+14,icons.clientHeight-GY));
-  b.style.left=x+"px";b.style.top=y+"px";POS[b.dataset.app]=[x,y];store.set("pos6",POS);b.dataset.dragged=1;setTimeout(()=>delete b.dataset.dragged,0)};
+ const binEl=icons.querySelector('[data-app="bin"]'),overBin=ev=>{if(b===binEl)return false;const r=binEl.getBoundingClientRect();return ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom};
+ const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;b.classList.add("drag");b.style.left=ox+dx+"px";b.style.top=oy+dy+"px";binEl.classList.toggle("drop",overBin(ev))};
+ const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(!moved)return;
+  b.classList.remove("drag");binEl.classList.remove("drop");
+  if(overBin(ev)){b.style.left=ox+"px";b.style.top=oy+"px";trashIcon(b.dataset.app);b.dataset.dragged=1;setTimeout(()=>delete b.dataset.dragged,0);return}const x=Math.max(0,Math.min(Math.round((b.offsetLeft-14)/GX)*GX+14,icons.clientWidth-GX)),y=Math.max(0,Math.min(Math.round((b.offsetTop-14)/GY)*GY+14,icons.clientHeight-GY));
+  b.style.left=x+"px";b.style.top=y+"px";POS[b.dataset.app]=[x,y];store.set("pos7",POS);b.dataset.dragged=1;setTimeout(()=>delete b.dataset.dragged,0)};
  addEventListener("pointermove",mv);addEventListener("pointerup",up);
 });
 icons.addEventListener("contextmenu",e=>{e.preventDefault();const b=e.target.closest(".di");
- if(b){clearSel();b.classList.add("sel");showMenu(e.clientX,e.clientY,[["Openen",()=>APPS[b.dataset.app](),{b:1}],"-",["Naam wijzigen",null,{dis:1}],["Eigenschappen",()=>{const d=DESK.find(x=>x[0]===b.dataset.app);props({icon:d[2](),name:d[1],type:"Snelkoppeling",info:"Staat op het bureaublad"})}]]);return}
- showMenu(e.clientX,e.clientY,[["Pictogrammen schikken",()=>{POS={};store.set("pos6",POS);layout()}],["Vernieuwen",()=>{icons.style.visibility="hidden";setTimeout(()=>icons.style.visibility="",120)}],"-",["Opdrachtprompt hier openen",cmd],"-",["Eigenschappen",display]]);
+ if(b){clearSel();b.classList.add("sel");showMenu(e.clientX,e.clientY,[["Openen",()=>APPS[b.dataset.app](),{b:1}],"-",["Naam wijzigen",null,{dis:1}],["Verwijderen",()=>trashIcon(b.dataset.app),{dis:b.dataset.app==="bin"}],["Eigenschappen",()=>{const d=DESK.find(x=>x[0]===b.dataset.app);props({icon:d[2](),name:d[1],type:"Snelkoppeling",info:"Staat op het bureaublad"})}]]);return}
+ showMenu(e.clientX,e.clientY,[...(GONE.length?[["Verwijderde pictogrammen herstellen",()=>{GONE=[];store.set("gone",GONE);refreshDesk()}]]:[]),["Pictogrammen schikken",()=>{POS={};store.set("pos7",POS);layout()}],["Vernieuwen",()=>{icons.style.visibility="hidden";setTimeout(()=>icons.style.visibility="",120)}],"-",["Opdrachtprompt hier openen",cmd],"-",["Eigenschappen",display]]);
 });
 
 /* ---------------- startmenu ---------------- */
