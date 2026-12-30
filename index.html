@@ -602,6 +602,8 @@ body.dim #desk,body.dim #bar{filter:grayscale(1) brightness(.92)}
 .wmp-vis{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dghost{position:fixed;z-index:99999;width:72px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;opacity:.75;font:11px Tahoma,sans-serif;color:#fff;text-shadow:1px 1px 1px #000;cursor:no-drop}
 .dghost svg{width:40px;height:40px}.dghost.ok{opacity:.95}
+.mgrid{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mgrid .c{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -1477,10 +1479,14 @@ function mines(){openWin("mines",{title:"Mijnenveger",icon:IC.mine(),w:"auto",h:
  function draw(){leds();G.innerHTML=grid.map((v,k)=>{const op=open[k];let i=0;
   if(op==="boom")i=3;else if(op&&v===-1)i=flag[k]?1:5;else if(op)i=15-v;else if(flag[k])i=over&&grid[k]!==-1?4:1;else if(over&&flag[k]&&grid[k]!==-1)i=4;
   return`<button class="c" style="background-position:-9px -${5+16*i}px" data-k="${k}" aria-label="${op?(v===-1?"mijn":v||"leeg"):flag[k]?"vlag":"dicht"}"></button>`}).join("")}
- G.onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;if(skip){skip=false;return}reveal(+b.dataset.k)};
- G.oncontextmenu=e=>{e.preventDefault();const b=e.target.closest("[data-k]");if(b)toggle(+b.dataset.k)};
- G.onpointerdown=e=>{const b=e.target.closest("[data-k]");if(!b||over)return;if(e.button===0)face("oh");if(e.pointerType!=="mouse")lp=setTimeout(()=>{skip=true;toggle(+b.dataset.k)},420)};
- const end=()=>{clearTimeout(lp);if(!over)face("smile")};G.onpointerup=end;G.onpointerleave=end;G.onpointercancel=end;
+ /* Klik = openen. Rechtsklik (muis) of lang drukken (touch) = vlag. */
+ let touchFlagAt=0,px=0,py=0;
+ G.onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;if(skip||Date.now()-touchFlagAt<700){skip=false;return}reveal(+b.dataset.k)};
+ G.oncontextmenu=e=>{e.preventDefault();if(Date.now()-touchFlagAt<1500||e.pointerType==="touch"||lp)return;const b=e.target.closest("[data-k]");if(b)toggle(+b.dataset.k)};
+ G.onpointerdown=e=>{const b=e.target.closest("[data-k]");if(!b||over)return;if(e.button===0)face("oh");
+  if(e.pointerType!=="mouse"){px=e.clientX;py=e.clientY;const k=+b.dataset.k;clearTimeout(lp);lp=setTimeout(()=>{lp=null;skip=true;touchFlagAt=Date.now();toggle(k);if(navigator.vibrate)navigator.vibrate(25);face("smile")},380)}};
+ G.onpointermove=e=>{if(lp&&Math.hypot(e.clientX-px,e.clientY-py)>12){clearTimeout(lp);lp=null}};
+ const end=()=>{clearTimeout(lp);lp=null;if(!over)face("smile")};G.onpointerup=end;G.onpointercancel=end;
  faceB.onclick=reset;reset();
 }})}
 
